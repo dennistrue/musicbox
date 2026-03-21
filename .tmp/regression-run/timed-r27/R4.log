@@ -1,0 +1,51 @@
+{
+  "scrollRegion": null,
+  "stage": {
+    "x": 7,
+    "y": 7,
+    "width": 760,
+    "height": 374,
+    "top": 7,
+    "right": 767,
+    "bottom": 381,
+    "left": 7
+  },
+  "rail": {
+    "x": 771,
+    "y": 7,
+    "width": 66,
+    "height": 374,
+    "top": 7,
+    "right": 837,
+    "bottom": 381,
+    "left": 771
+  },
+  "step": {
+    "x": 62,
+    "y": 48,
+    "width": 40.8125,
+    "height": 106,
+    "top": 48,
+    "right": 102.8125,
+    "bottom": 154,
+    "left": 62
+  },
+  "mixer": null,
+  "fx": {
+    "headerBottom": 77,
+    "gridTop": 127
+  },
+  "shots": [
+    "01-arrangement-home",
+    "02-arrangement-scroll-x",
+    "03-arrangement-scroll-y",
+    "04-master-open",
+    "05-tempo-open",
+    "06-cpu-open",
+    "07-storage-open",
+    "08-mixer-open",
+    "09-drum-editor",
+    "10-kits-open",
+    "11-kick-fx-open"
+  ]
+}

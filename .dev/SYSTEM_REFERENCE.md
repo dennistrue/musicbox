@@ -1,29 +1,28 @@
 # SYSTEM_REFERENCE
 
-This repository uses a thin local runtime under \.dev/.
-The canonical framework source of truth lives in the central repository below.
-
 ## Central Framework Root
-
 `/Users/dennistrue/engineering_system`
 
 ## Canonical Paths
-
+- Repo entrypoint: `/Users/dennistrue/engineering_system/AGENTS.md`
 - Rules: `/Users/dennistrue/engineering_system/management/AI_RULES.md`
 - Process: `/Users/dennistrue/engineering_system/management/PROCESS.md`
+- Reporting guide: `/Users/dennistrue/engineering_system/management/REPORTING.md`
+- Effort guide: `/Users/dennistrue/engineering_system/management/EFFORT.md`
+- Managed repo ops guide: `/Users/dennistrue/engineering_system/management/MANAGED_REPO_OPS.md`
 - Templates: `/Users/dennistrue/engineering_system/templates/`
 - Handles: `/Users/dennistrue/engineering_system/handles/`
-- External reasoning docs/tooling: `/Users/dennistrue/engineering_system/reasoning/`
-- Bootstrap script: `/Users/dennistrue/engineering_system/bootstrap.sh`
+- Reasoning: `/Users/dennistrue/engineering_system/reasoning/`
+- Bootstrap: `/Users/dennistrue/engineering_system/bootstrap.sh`
+- Managed repo update: `/Users/dennistrue/engineering_system/scripts/update_managed_repo.sh`
 
 ## Thin Runtime Policy
-
-- Keep this product repository lightweight: maintain only the root-level `agent.md` entrypoint plus `.dev/` runtime artifacts by default.
+- Keep this product repository lightweight: maintain only the root-level `AGENTS.md` entrypoint plus `.dev/` runtime artifacts by default.
 - Do not copy central framework trees (`management/`, `templates/`, `handles/`, `reasoning/`) into product repositories.
-- Do not install a repo-local reasoning virtual environment by default for bootstrap.
+- Do not install a repo-local reasoning virtual environment by default.
+- Treat `.dev/LOG.md` as archival memory, not default startup context.
 
-## Workflow Gate
-
-Required flow:
-- Bootstrap: `bootstrap -> stop`
-- Non-trivial work: `thinker/task generation -> stop -> explicit human approval in a subsequent turn -> product work`
+## Default Process
+- `Plan -> Implement -> Validate -> Closeout`
+- Non-trivial work stops after `Plan` and waits for explicit approval in a later turn.
+- Task files are for real multi-step work, not bootstrap placeholders.
