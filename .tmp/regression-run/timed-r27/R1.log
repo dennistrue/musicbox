@@ -1,0 +1,29 @@
+
+> musicbox@0.1.0 test
+> vitest run
+
+
+ RUN  v4.0.18 /Users/dennistrue/musicbox
+
+ ✓ src/features/sequencer/state.test.ts (9 tests) 6ms
+ ✓ src/features/arrangement/state.test.ts (12 tests) 5ms
+ ✓ src/features/arrangement/storage.test.ts (5 tests) 7ms
+ ✓ src/features/audio/useTransport.test.ts (3 tests) 19ms
+ ✓ src/features/audio/engine.test.ts (13 tests) 193ms
+ ✓ src/features/arrangement/useArrangementTransport.test.ts (2 tests) 187ms
+ ✓ src/features/diagnostics/crash.test.ts (3 tests) 5ms
+ ✓ src/features/arrangement/model.test.ts (5 tests) 5ms
+ ✓ src/features/diagnostics/runtime.test.ts (5 tests) 5ms
+ ✓ src/features/diagnostics/headroom.test.ts (2 tests) 2ms
+ ✓ src/features/audio/system-render.test.ts (5 tests) 11854ms
+     ✓ renders a full drum scene with audible output and a measurable tail  1659ms
+     ✓ keeps repeated loop references materially consistent across arrangement bars  1173ms
+     ✓ respects master balance and lane mixer shaping while staying audible  3143ms
+     ✓ stress render stays finite, bounded, and sonically different from the dry baseline  2753ms
+     ✓ persistence round-trip preserves full-scene render metrics  3124ms
+
+ Test Files  11 passed (11)
+      Tests  64 passed (64)
+   Start at  20:09:55
+   Duration  12.99s (transform 845ms, setup 815ms, import 1.10s, tests 12.29s, environment 6.75s)
+

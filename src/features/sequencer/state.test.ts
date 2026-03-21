@@ -1,121 +1,451 @@
 import { describe, expect, test } from "vitest";
-import { reducer } from "./state";
-import { createInitialState, findPattern } from "./model";
+import { createInitialState, restoreState } from "./model";
+import { reducer, type SequencerAction } from "./state";
 
 describe("sequencer reducer", () => {
-  test("cycles a step through velocity states", () => {
+  test("toggles a step on and off", () => {
     const initial = createInitialState();
-    const patternId = initial.activePatternId;
 
     const one = reducer(initial, {
-      type: "cycle-step",
-      patternId,
+      type: "toggle-step",
       drumId: "kick",
       stepIndex: 1,
     });
     const two = reducer(one, {
-      type: "cycle-step",
-      patternId,
+      type: "toggle-step",
       drumId: "kick",
       stepIndex: 1,
+    });
+
+    expect(one.laneSteps.kick[1]).toBe(true);
+    expect(two.laneSteps.kick[1]).toBe(false);
+  });
+
+  test("sets a step idempotently for drag painting", () => {
+    const initial = createInitialState();
+
+    const one = reducer(initial, {
+      type: "set-step",
+      drumId: "snare",
+      stepIndex: 2,
+      active: true,
+    });
+    const two = reducer(one, {
+      type: "set-step",
+      drumId: "snare",
+      stepIndex: 2,
+      active: true,
     });
     const three = reducer(two, {
-      type: "cycle-step",
-      patternId,
-      drumId: "kick",
-      stepIndex: 1,
-    });
-    const four = reducer(three, {
-      type: "cycle-step",
-      patternId,
-      drumId: "kick",
-      stepIndex: 1,
-    });
-
-    expect(findPattern(one.patterns, patternId)?.laneSteps.kick[1].velocity).toBe(72);
-    expect(findPattern(two.patterns, patternId)?.laneSteps.kick[1].velocity).toBe(104);
-    expect(findPattern(three.patterns, patternId)?.laneSteps.kick[1].velocity).toBe(127);
-    expect(findPattern(four.patterns, patternId)?.laneSteps.kick[1].velocity).toBe(0);
-  });
-
-  test("applies generated idea into patterns and arranger", () => {
-    const initial = createInitialState();
-    const next = reducer(initial, {
-      type: "apply-generated-idea",
-      idea: {
-        summary: "A clear test groove",
-        suggestedTempo: 128,
-        swing: 0.08,
-        grooveTone: "tight",
-        feel: "driving",
-        mainPattern: {
-          name: "Main",
-          grooveTone: "tight",
-          description: "main",
-          swing: 0.08,
-          steps: {
-            kick: [{ index: 0, velocity: 127 }],
-            snare: [{ index: 4, velocity: 104 }],
-            closedHat: [],
-            openHat: [],
-            clap: [],
-            lowTom: [],
-            midTom: [],
-            crash: [],
-          },
-        },
-        fillPattern: {
-          name: "Fill",
-          grooveTone: "pushed",
-          description: "fill",
-          swing: 0.05,
-          steps: {
-            kick: [{ index: 0, velocity: 104 }],
-            snare: [{ index: 12, velocity: 127 }],
-            closedHat: [],
-            openHat: [],
-            clap: [],
-            lowTom: [],
-            midTom: [],
-            crash: [{ index: 15, velocity: 127 }],
-          },
-        },
-        arrangement: [
-          {
-            label: "Intro",
-            patternRole: "main",
-            repeats: 2,
-            transition: "hold",
-          },
-          {
-            label: "Hook",
-            patternRole: "main",
-            repeats: 4,
-            fillOnLastRepeat: true,
-            transition: "fill",
-          },
-        ],
-      },
-    });
-
-    expect(next.tempo).toBe(128);
-    expect(next.arrangerBlocks).toHaveLength(2);
-    expect(next.patterns.at(-1)?.name).toBe("Fill");
-    expect(findPattern(next.patterns, next.activePatternId)?.name).toBe("Main");
-  });
-
-  test("imports a sample into the custom kit and activates it", () => {
-    const initial = createInitialState();
-    const next = reducer(initial, {
-      type: "import-sample",
+      type: "set-step",
       drumId: "snare",
-      fileName: "my-snare.wav",
-      previewUrl: "file:///tmp/my-snare.wav",
+      stepIndex: 2,
+      active: false,
     });
 
-    const customKit = next.kits.find((kit) => kit.id === "kit-custom-user");
+    expect(one.laneSteps.snare[2]).toBe(true);
+    expect(two).toBe(one);
+    expect(three.laneSteps.snare[2]).toBe(false);
+  });
 
-    expect(next.activeKitId).toBe("kit-custom-user");
-    expect(customKit?.samples.snare.label).toBe("my-snare.wav");
+  test("updates and resets per-lane fx values", () => {
+    const initial = createInitialState();
+    const typed = ([
+      { type: "set-lane-volume", drumId: "kick", volume: 160 },
+      { type: "set-lane-pitch", drumId: "kick", pitch: 9 },
+      { type: "set-lane-low", drumId: "kick", low: 4 },
+      { type: "set-lane-mid", drumId: "kick", mid: -3 },
+      { type: "set-lane-high", drumId: "kick", high: 6 },
+      { type: "set-lane-delay", drumId: "kick", delay: 42 },
+      { type: "set-lane-reverb", drumId: "kick", reverb: 28 },
+      { type: "set-lane-distortion", drumId: "kick", distortion: 73 },
+      { type: "set-lane-drive-type", drumId: "kick", driveType: "fuzz" },
+    ] as SequencerAction[]).reduce(reducer, initial);
+    const updated = reducer(
+      reducer(
+        reducer(typed, {
+          type: "set-lane-delay-time",
+          drumId: "kick",
+          delayTime: "3/16",
+        }),
+        {
+          type: "set-lane-delay-type",
+          drumId: "kick",
+          delayType: "dub",
+        },
+      ),
+      {
+        type: "set-lane-reverb-type",
+        drumId: "kick",
+        reverbType: "hall",
+      },
+    );
+    const overwritten = reducer(updated, {
+      type: "set-lane-distortion-type",
+      drumId: "kick",
+      distortionType: "crunch",
+    });
+    const reset = reducer(overwritten, {
+      type: "reset-lane-fx",
+      drumId: "kick",
+    });
+
+    expect(initial.laneFx.kick).toEqual({
+      volume: 100,
+      pitch: 0,
+      low: 0,
+      mid: 0,
+      high: 0,
+      sampleCut: 100,
+      delay: 0,
+      delayFeedback: 35,
+      delayTime: "1/8",
+      delayType: "tight",
+      reverb: 0,
+      reverbRoomSize: 45,
+      reverbType: "room",
+      distortion: 0,
+      driveType: "warm",
+      distortionType: "warm",
+    });
+    expect(typed.laneFx.kick).toEqual({
+      volume: 150,
+      pitch: 9,
+      low: 4,
+      mid: -3,
+      high: 6,
+      sampleCut: 100,
+      delay: 42,
+      delayFeedback: 35,
+      delayTime: "1/8",
+      delayType: "tight",
+      reverb: 28,
+      reverbRoomSize: 45,
+      distortion: 73,
+      reverbType: "room",
+      driveType: "fuzz",
+      distortionType: "fuzz",
+    });
+    expect(updated.laneFx.kick).toEqual({
+      volume: 150,
+      pitch: 9,
+      low: 4,
+      mid: -3,
+      high: 6,
+      sampleCut: 100,
+      delay: 42,
+      delayFeedback: 35,
+      delayTime: "3/16",
+      delayType: "dub",
+      reverb: 28,
+      reverbRoomSize: 45,
+      distortion: 73,
+      reverbType: "hall",
+      driveType: "fuzz",
+      distortionType: "fuzz",
+    });
+    expect(overwritten.laneFx.kick).toEqual({
+      volume: 150,
+      pitch: 9,
+      low: 4,
+      mid: -3,
+      high: 6,
+      sampleCut: 100,
+      delay: 42,
+      delayFeedback: 35,
+      delayTime: "3/16",
+      delayType: "dub",
+      reverb: 28,
+      reverbRoomSize: 45,
+      distortion: 73,
+      reverbType: "hall",
+      driveType: "crunch",
+      distortionType: "crunch",
+    });
+    expect(reset.laneFx.kick).toEqual({
+      volume: 100,
+      pitch: 0,
+      low: 0,
+      mid: 0,
+      high: 0,
+      sampleCut: 100,
+      delay: 0,
+      delayFeedback: 35,
+      delayTime: "1/8",
+      delayType: "tight",
+      reverb: 0,
+      reverbRoomSize: 45,
+      distortion: 0,
+      reverbType: "room",
+      driveType: "warm",
+      distortionType: "warm",
+    });
+  });
+
+  test("toggles lane mute and solo and persists them through save/load", () => {
+    const initial = reducer(
+      reducer(createInitialState(), {
+        type: "toggle-lane-mute",
+        drumId: "snare",
+      }),
+      {
+        type: "toggle-lane-solo",
+        drumId: "kick",
+      },
+    );
+    const saved = reducer(initial, {
+      type: "save-session",
+    });
+    const edited = reducer(
+      reducer(saved, {
+        type: "toggle-lane-mute",
+        drumId: "snare",
+      }),
+      {
+        type: "toggle-lane-solo",
+        drumId: "kick",
+      },
+    );
+    const selected = reducer(edited, {
+      type: "select-saved-session",
+      sessionId: saved.savedSessions[0]?.id ?? null,
+    });
+    const loaded = reducer(selected, {
+      type: "load-selected-session",
+    });
+
+    expect(initial.laneMix.snare).toEqual({
+      muted: true,
+      soloed: false,
+    });
+    expect(initial.laneMix.kick).toEqual({
+      muted: false,
+      soloed: true,
+    });
+    expect(saved.savedSessions[0]?.laneMix.snare).toEqual({
+      muted: true,
+      soloed: false,
+    });
+    expect(saved.savedSessions[0]?.laneMix.kick).toEqual({
+      muted: false,
+      soloed: true,
+    });
+    expect(loaded.laneMix.snare).toEqual({
+      muted: true,
+      soloed: false,
+    });
+    expect(loaded.laneMix.kick).toEqual({
+      muted: false,
+      soloed: true,
+    });
+  });
+
+  test("ignores steps outside the active 3/4 range", () => {
+    const initial = reducer(createInitialState(), {
+      type: "set-meter",
+      meter: "3/4",
+    });
+    const next = reducer(initial, {
+      type: "toggle-step",
+      drumId: "snare",
+      stepIndex: 14,
+    });
+
+    expect(next.laneSteps.snare[14]).toBe(false);
+  });
+
+  test("saves a named session and can load it back into the draft", () => {
+    const initial = reducer(createInitialState(), {
+      type: "set-session-name",
+      name: "Night Drive",
+    });
+    const saved = reducer(initial, {
+      type: "save-session",
+    });
+    const edited = reducer(
+      reducer(saved, {
+        type: "toggle-step",
+        drumId: "kick",
+        stepIndex: 1,
+      }),
+      {
+        type: "set-tempo",
+        tempo: 140,
+      },
+    );
+    const selected = reducer(edited, {
+      type: "select-saved-session",
+      sessionId: saved.savedSessions[0]?.id ?? null,
+    });
+    const loaded = reducer(selected, {
+      type: "load-selected-session",
+    });
+
+    expect(saved.savedSessions).toHaveLength(1);
+    expect(loaded.sessionName).toBe("Night Drive");
+    expect(loaded.tempo).toBe(initial.tempo);
+    expect(loaded.laneSteps.kick[1]).toBe(false);
+  });
+
+  test("overwrites a saved session when the same name is saved again", () => {
+    const initial = reducer(createInitialState(), {
+      type: "set-session-name",
+      name: "Warehouse",
+    });
+    const saved = reducer(initial, {
+      type: "save-session",
+    });
+    const changed = reducer(saved, {
+      type: "set-tempo",
+      tempo: 132,
+    });
+    const overwritten = reducer(changed, {
+      type: "save-session",
+    });
+
+    expect(overwritten.savedSessions).toHaveLength(1);
+    expect(overwritten.savedSessions[0]?.tempo).toBe(132);
+  });
+
+  test("saves and loads lane fx alongside the draft", () => {
+    const initial = reducer(
+      reducer(createInitialState(), {
+        type: "set-lane-volume",
+        drumId: "snare",
+        volume: 132,
+      }),
+      {
+        type: "set-lane-reverb",
+        drumId: "snare",
+        reverb: 44,
+      },
+    );
+    const saved = reducer(initial, {
+      type: "save-session",
+    });
+    const edited = reducer(
+      reducer(saved, {
+        type: "set-lane-volume",
+        drumId: "snare",
+        volume: 0,
+      }),
+      {
+        type: "set-lane-reverb",
+        drumId: "snare",
+        reverb: 0,
+      },
+    );
+    const selected = reducer(edited, {
+      type: "select-saved-session",
+      sessionId: saved.savedSessions[0]?.id ?? null,
+    });
+    const loaded = reducer(selected, {
+      type: "load-selected-session",
+    });
+
+    expect(saved.savedSessions[0]?.laneFx.snare).toEqual({
+      volume: 132,
+      pitch: 0,
+      low: 0,
+      mid: 0,
+      high: 0,
+      sampleCut: 100,
+      delay: 0,
+      delayFeedback: 35,
+      delayTime: "1/8",
+      delayType: "tight",
+      reverb: 44,
+      reverbRoomSize: 45,
+      distortion: 0,
+      reverbType: "room",
+      driveType: "warm",
+      distortionType: "warm",
+    });
+    expect(loaded.laneFx.snare).toEqual({
+      volume: 132,
+      pitch: 0,
+      low: 0,
+      mid: 0,
+      high: 0,
+      sampleCut: 100,
+      delay: 0,
+      delayFeedback: 35,
+      delayTime: "1/8",
+      delayType: "tight",
+      reverb: 44,
+      reverbRoomSize: 45,
+      distortion: 0,
+      reverbType: "room",
+      driveType: "warm",
+      distortionType: "warm",
+    });
+  });
+
+  test("restores legacy saved state without lane fx using dry defaults", () => {
+    const legacyState = createInitialState();
+    const restored = restoreState({
+      tempo: 132,
+      meter: "3/4",
+      activeKitId: legacyState.activeKitId,
+      laneSteps: legacyState.laneSteps,
+      sessionName: "Legacy Pattern",
+      selectedSessionId: null,
+      savedSessions: [
+        {
+          id: "legacy",
+          name: "Legacy Pattern",
+          tempo: 96,
+          meter: "4/4",
+          kitId: legacyState.activeKitId,
+          laneSteps: legacyState.laneSteps,
+          savedAt: "2026-03-19T00:00:00.000Z",
+        },
+      ],
+    });
+
+    expect(restored.laneFx.kick).toEqual({
+      volume: 100,
+      pitch: 0,
+      low: 0,
+      mid: 0,
+      high: 0,
+      sampleCut: 100,
+      delay: 0,
+      delayFeedback: 35,
+      delayTime: "1/8",
+      delayType: "tight",
+      reverb: 0,
+      reverbRoomSize: 45,
+      distortion: 0,
+      reverbType: "room",
+      driveType: "warm",
+      distortionType: "warm",
+    });
+    expect(restored.savedSessions[0]?.laneFx.kick).toEqual({
+      volume: 100,
+      pitch: 0,
+      low: 0,
+      mid: 0,
+      high: 0,
+      sampleCut: 100,
+      delay: 0,
+      delayFeedback: 35,
+      delayTime: "1/8",
+      delayType: "tight",
+      reverb: 0,
+      reverbRoomSize: 45,
+      distortion: 0,
+      reverbType: "room",
+      driveType: "warm",
+      distortionType: "warm",
+    });
+    expect(restored.laneMix.kick).toEqual({
+      muted: false,
+      soloed: false,
+    });
+    expect(restored.savedSessions[0]?.laneMix.kick).toEqual({
+      muted: false,
+      soloed: false,
+    });
   });
 });

@@ -1,0 +1,10 @@
+STEP R1 | START | 2026-03-21 08:25:42 CET | State, model, and storage regression bundle
+STEP R1 | END | 2026-03-21 08:25:44 CET | 2s | PASS | State, model, and storage regression bundle
+STEP R2 | START | 2026-03-21 08:25:44 CET | DSP, transport, diagnostics, and full-system audio regression bundle
+STEP R2 | END | 2026-03-21 08:25:57 CET | 13s | PASS | DSP, transport, diagnostics, and full-system audio regression bundle
+STEP R3 | START | 2026-03-21 08:25:57 CET | Production build
+STEP R3 | END | 2026-03-21 08:25:59 CET | 2s | PASS | Production build
+STEP R4 | START | 2026-03-21 08:25:59 CET | Browser simulated e2e regression
+STEP R4 | END | 2026-03-21 08:26:29 CET | 30s | PASS | Browser simulated e2e regression
+STEP R5 | START | 2026-03-21 08:26:29 CET | Simulated view capture sweep
+STEP R5 | END | 2026-03-21 08:26:45 CET | 15s | PASS | Simulated view capture sweep

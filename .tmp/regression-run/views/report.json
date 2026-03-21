@@ -1,0 +1,1886 @@
+{
+  "generatedAt": "2026-03-21T07:26:44.963Z",
+  "shots": [
+    "01-arrangement-home",
+    "02-arrangement-scroll-x",
+    "03-arrangement-scroll-y",
+    "04-master-open",
+    "05-tempo-open",
+    "06-cpu-open",
+    "07-storage-open",
+    "08-mixer-open",
+    "09-drum-editor",
+    "10-kits-open",
+    "11-kick-fx-open"
+  ],
+  "views": [
+    {
+      "name": "01-arrangement-home",
+      "viewport": {
+        "innerWidth": 844,
+        "innerHeight": 390
+      },
+      "page": {
+        "scrollWidth": 844,
+        "scrollHeight": 390
+      },
+      "overflow": {
+        "horizontal": false,
+        "vertical": false
+      },
+      "buildBadge": {
+        "top": 355,
+        "right": 760,
+        "bottom": 374,
+        "left": 688.328125,
+        "width": 71.671875,
+        "height": 19
+      },
+      "stage": {
+        "top": 7,
+        "right": 767,
+        "bottom": 381,
+        "left": 7,
+        "width": 760,
+        "height": 374
+      },
+      "rail": {
+        "top": 7,
+        "right": 837,
+        "bottom": 381,
+        "left": 771,
+        "width": 66,
+        "height": 374
+      },
+      "openPanel": null,
+      "arrangementScroll": {
+        "rect": {
+          "top": 14,
+          "right": 760,
+          "bottom": 374,
+          "left": 14,
+          "width": 746,
+          "height": 360
+        },
+        "scrollLeft": 0,
+        "scrollTop": 0,
+        "clientWidth": 746,
+        "scrollWidth": 1530,
+        "clientHeight": 360,
+        "scrollHeight": 525
+      },
+      "firstLaneMeta": {
+        "top": 14,
+        "right": 72,
+        "bottom": 72,
+        "left": 14,
+        "width": 58,
+        "height": 58
+      },
+      "noteLaneMeta": {
+        "top": 82,
+        "right": 72,
+        "bottom": 128.5625,
+        "left": 14,
+        "width": 58,
+        "height": 46.5625
+      },
+      "toolkitLaneMeta": {
+        "top": 478.5625,
+        "right": 72,
+        "bottom": 536.5625,
+        "left": 14,
+        "width": 58,
+        "height": 58
+      },
+      "firstVisibleCell": {
+        "top": 14,
+        "right": 162,
+        "bottom": 72,
+        "left": 76,
+        "width": 86,
+        "height": 58
+      },
+      "lastVisibleCell": {
+        "top": 342.5625,
+        "right": 806,
+        "bottom": 400.5625,
+        "left": 720,
+        "width": 86,
+        "height": 58
+      },
+      "panelHeader": null,
+      "panelContent": null,
+      "panelActions": null,
+      "masterButton": {
+        "top": 66,
+        "right": 827,
+        "bottom": 112,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "masterButtonText": {
+        "top": 85.65625,
+        "right": 816.15625,
+        "bottom": 93.34375,
+        "left": 791.828125,
+        "width": 24.328125,
+        "height": 7.6875
+      },
+      "tempoButton": {
+        "top": 118,
+        "right": 827,
+        "bottom": 164,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "tempoButtonText": {
+        "top": 132.59375,
+        "right": 815.765625,
+        "bottom": 143.5625,
+        "left": 792.234375,
+        "width": 23.53125,
+        "height": 10.96875
+      },
+      "tempoButtonMeter": {
+        "top": 144.5625,
+        "right": 810,
+        "bottom": 150.390625,
+        "left": 797.984375,
+        "width": 12.015625,
+        "height": 5.828125
+      },
+      "masterMeterCard": null,
+      "tempoHeroCard": null,
+      "cpuStatsCard": null,
+      "crashLogCard": null,
+      "storageField": null,
+      "storageSaveButton": null,
+      "storageListCard": null,
+      "modalPanel": null,
+      "modalHeader": null,
+      "modalBody": null,
+      "overlayHeader": null,
+      "overlayActions": null,
+      "overlayGrid": null,
+      "overlayFirstCard": null,
+      "editorTools": null,
+      "laneGrid": null,
+      "firstStep": null
+    },
+    {
+      "name": "02-arrangement-scroll-x",
+      "viewport": {
+        "innerWidth": 844,
+        "innerHeight": 390
+      },
+      "page": {
+        "scrollWidth": 844,
+        "scrollHeight": 390
+      },
+      "overflow": {
+        "horizontal": false,
+        "vertical": false
+      },
+      "buildBadge": {
+        "top": 355,
+        "right": 760,
+        "bottom": 374,
+        "left": 688.328125,
+        "width": 71.671875,
+        "height": 19
+      },
+      "stage": {
+        "top": 7,
+        "right": 767,
+        "bottom": 381,
+        "left": 7,
+        "width": 760,
+        "height": 374
+      },
+      "rail": {
+        "top": 7,
+        "right": 837,
+        "bottom": 381,
+        "left": 771,
+        "width": 66,
+        "height": 374
+      },
+      "openPanel": null,
+      "arrangementScroll": {
+        "rect": {
+          "top": 14,
+          "right": 760,
+          "bottom": 374,
+          "left": 14,
+          "width": 746,
+          "height": 360
+        },
+        "scrollLeft": 784,
+        "scrollTop": 0,
+        "clientWidth": 746,
+        "scrollWidth": 1530,
+        "clientHeight": 360,
+        "scrollHeight": 525
+      },
+      "firstLaneMeta": {
+        "top": 14,
+        "right": -712,
+        "bottom": 72,
+        "left": -770,
+        "width": 58,
+        "height": 58
+      },
+      "noteLaneMeta": {
+        "top": 82,
+        "right": -712,
+        "bottom": 128.5625,
+        "left": -770,
+        "width": 58,
+        "height": 46.5625
+      },
+      "toolkitLaneMeta": {
+        "top": 478.5625,
+        "right": -712,
+        "bottom": 536.5625,
+        "left": -770,
+        "width": 58,
+        "height": 58
+      },
+      "firstVisibleCell": {
+        "top": 14,
+        "right": 22,
+        "bottom": 72,
+        "left": -64,
+        "width": 86,
+        "height": 58
+      },
+      "lastVisibleCell": {
+        "top": 342.5625,
+        "right": 758,
+        "bottom": 400.5625,
+        "left": 672,
+        "width": 86,
+        "height": 58
+      },
+      "panelHeader": null,
+      "panelContent": null,
+      "panelActions": null,
+      "masterButton": {
+        "top": 66,
+        "right": 827,
+        "bottom": 112,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "masterButtonText": {
+        "top": 85.65625,
+        "right": 816.15625,
+        "bottom": 93.34375,
+        "left": 791.828125,
+        "width": 24.328125,
+        "height": 7.6875
+      },
+      "tempoButton": {
+        "top": 118,
+        "right": 827,
+        "bottom": 164,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "tempoButtonText": {
+        "top": 132.59375,
+        "right": 815.765625,
+        "bottom": 143.5625,
+        "left": 792.234375,
+        "width": 23.53125,
+        "height": 10.96875
+      },
+      "tempoButtonMeter": {
+        "top": 144.5625,
+        "right": 810,
+        "bottom": 150.390625,
+        "left": 797.984375,
+        "width": 12.015625,
+        "height": 5.828125
+      },
+      "masterMeterCard": null,
+      "tempoHeroCard": null,
+      "cpuStatsCard": null,
+      "crashLogCard": null,
+      "storageField": null,
+      "storageSaveButton": null,
+      "storageListCard": null,
+      "modalPanel": null,
+      "modalHeader": null,
+      "modalBody": null,
+      "overlayHeader": null,
+      "overlayActions": null,
+      "overlayGrid": null,
+      "overlayFirstCard": null,
+      "editorTools": null,
+      "laneGrid": null,
+      "firstStep": null
+    },
+    {
+      "name": "03-arrangement-scroll-y",
+      "viewport": {
+        "innerWidth": 844,
+        "innerHeight": 390
+      },
+      "page": {
+        "scrollWidth": 844,
+        "scrollHeight": 390
+      },
+      "overflow": {
+        "horizontal": false,
+        "vertical": false
+      },
+      "buildBadge": {
+        "top": 355,
+        "right": 760,
+        "bottom": 374,
+        "left": 688.328125,
+        "width": 71.671875,
+        "height": 19
+      },
+      "stage": {
+        "top": 7,
+        "right": 767,
+        "bottom": 381,
+        "left": 7,
+        "width": 760,
+        "height": 374
+      },
+      "rail": {
+        "top": 7,
+        "right": 837,
+        "bottom": 381,
+        "left": 771,
+        "width": 66,
+        "height": 374
+      },
+      "openPanel": null,
+      "arrangementScroll": {
+        "rect": {
+          "top": 14,
+          "right": 760,
+          "bottom": 374,
+          "left": 14,
+          "width": 746,
+          "height": 360
+        },
+        "scrollLeft": 0,
+        "scrollTop": 165,
+        "clientWidth": 746,
+        "scrollWidth": 1530,
+        "clientHeight": 360,
+        "scrollHeight": 525
+      },
+      "firstLaneMeta": {
+        "top": -151,
+        "right": 72,
+        "bottom": -93,
+        "left": 14,
+        "width": 58,
+        "height": 58
+      },
+      "noteLaneMeta": {
+        "top": -83,
+        "right": 72,
+        "bottom": -36.4375,
+        "left": 14,
+        "width": 58,
+        "height": 46.5625
+      },
+      "toolkitLaneMeta": {
+        "top": 313.5625,
+        "right": 72,
+        "bottom": 371.5625,
+        "left": 14,
+        "width": 58,
+        "height": 58
+      },
+      "firstVisibleCell": {
+        "top": -26.4375,
+        "right": 162,
+        "bottom": 31.5625,
+        "left": 76,
+        "width": 86,
+        "height": 58
+      },
+      "lastVisibleCell": {
+        "top": 313.5625,
+        "right": 806,
+        "bottom": 371.5625,
+        "left": 720,
+        "width": 86,
+        "height": 58
+      },
+      "panelHeader": null,
+      "panelContent": null,
+      "panelActions": null,
+      "masterButton": {
+        "top": 66,
+        "right": 827,
+        "bottom": 112,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "masterButtonText": {
+        "top": 85.65625,
+        "right": 816.15625,
+        "bottom": 93.34375,
+        "left": 791.828125,
+        "width": 24.328125,
+        "height": 7.6875
+      },
+      "tempoButton": {
+        "top": 118,
+        "right": 827,
+        "bottom": 164,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "tempoButtonText": {
+        "top": 132.59375,
+        "right": 815.765625,
+        "bottom": 143.5625,
+        "left": 792.234375,
+        "width": 23.53125,
+        "height": 10.96875
+      },
+      "tempoButtonMeter": {
+        "top": 144.5625,
+        "right": 810,
+        "bottom": 150.390625,
+        "left": 797.984375,
+        "width": 12.015625,
+        "height": 5.828125
+      },
+      "masterMeterCard": null,
+      "tempoHeroCard": null,
+      "cpuStatsCard": null,
+      "crashLogCard": null,
+      "storageField": null,
+      "storageSaveButton": null,
+      "storageListCard": null,
+      "modalPanel": null,
+      "modalHeader": null,
+      "modalBody": null,
+      "overlayHeader": null,
+      "overlayActions": null,
+      "overlayGrid": null,
+      "overlayFirstCard": null,
+      "editorTools": null,
+      "laneGrid": null,
+      "firstStep": null
+    },
+    {
+      "name": "04-master-open",
+      "viewport": {
+        "innerWidth": 844,
+        "innerHeight": 390
+      },
+      "page": {
+        "scrollWidth": 844,
+        "scrollHeight": 390
+      },
+      "overflow": {
+        "horizontal": false,
+        "vertical": false
+      },
+      "buildBadge": {
+        "top": 355,
+        "right": 760,
+        "bottom": 374,
+        "left": 688.328125,
+        "width": 71.671875,
+        "height": 19
+      },
+      "stage": {
+        "top": 7,
+        "right": 767,
+        "bottom": 381,
+        "left": 7,
+        "width": 760,
+        "height": 374
+      },
+      "rail": {
+        "top": 7,
+        "right": 837,
+        "bottom": 381,
+        "left": 771,
+        "width": 66,
+        "height": 374
+      },
+      "openPanel": {
+        "top": 8,
+        "right": 766,
+        "bottom": 380,
+        "left": 508,
+        "width": 258,
+        "height": 372
+      },
+      "arrangementScroll": {
+        "rect": {
+          "top": 14,
+          "right": 760,
+          "bottom": 374,
+          "left": 14,
+          "width": 746,
+          "height": 360
+        },
+        "scrollLeft": 0,
+        "scrollTop": 0,
+        "clientWidth": 746,
+        "scrollWidth": 1530,
+        "clientHeight": 360,
+        "scrollHeight": 525
+      },
+      "firstLaneMeta": {
+        "top": 14,
+        "right": 72,
+        "bottom": 72,
+        "left": 14,
+        "width": 58,
+        "height": 58
+      },
+      "noteLaneMeta": {
+        "top": 82,
+        "right": 72,
+        "bottom": 128.5625,
+        "left": 14,
+        "width": 58,
+        "height": 46.5625
+      },
+      "toolkitLaneMeta": {
+        "top": 478.5625,
+        "right": 72,
+        "bottom": 536.5625,
+        "left": 14,
+        "width": 58,
+        "height": 58
+      },
+      "firstVisibleCell": {
+        "top": 14,
+        "right": 162,
+        "bottom": 72,
+        "left": 76,
+        "width": 86,
+        "height": 58
+      },
+      "lastVisibleCell": {
+        "top": 342.5625,
+        "right": 806,
+        "bottom": 400.5625,
+        "left": 720,
+        "width": 86,
+        "height": 58
+      },
+      "panelHeader": {
+        "top": 21,
+        "right": 751,
+        "bottom": 55,
+        "left": 519,
+        "width": 232,
+        "height": 34
+      },
+      "panelContent": {
+        "top": 21,
+        "right": 751,
+        "bottom": 363,
+        "left": 519,
+        "width": 232,
+        "height": 342
+      },
+      "panelActions": {
+        "top": 24,
+        "right": 751,
+        "bottom": 52,
+        "left": 699.953125,
+        "width": 51.046875,
+        "height": 28
+      },
+      "masterButton": {
+        "top": 66,
+        "right": 827,
+        "bottom": 112,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "masterButtonText": {
+        "top": 85.65625,
+        "right": 816.15625,
+        "bottom": 93.34375,
+        "left": 791.828125,
+        "width": 24.328125,
+        "height": 7.6875
+      },
+      "tempoButton": {
+        "top": 118,
+        "right": 827,
+        "bottom": 164,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "tempoButtonText": {
+        "top": 132.59375,
+        "right": 815.765625,
+        "bottom": 143.5625,
+        "left": 792.234375,
+        "width": 23.53125,
+        "height": 10.96875
+      },
+      "tempoButtonMeter": {
+        "top": 144.5625,
+        "right": 810,
+        "bottom": 150.390625,
+        "left": 797.984375,
+        "width": 12.015625,
+        "height": 5.828125
+      },
+      "masterMeterCard": {
+        "top": 62,
+        "right": 751,
+        "bottom": 113.875,
+        "left": 519,
+        "width": 232,
+        "height": 51.875
+      },
+      "tempoHeroCard": null,
+      "cpuStatsCard": null,
+      "crashLogCard": null,
+      "storageField": null,
+      "storageSaveButton": null,
+      "storageListCard": null,
+      "modalPanel": null,
+      "modalHeader": null,
+      "modalBody": null,
+      "overlayHeader": null,
+      "overlayActions": null,
+      "overlayGrid": null,
+      "overlayFirstCard": null,
+      "editorTools": null,
+      "laneGrid": null,
+      "firstStep": null
+    },
+    {
+      "name": "05-tempo-open",
+      "viewport": {
+        "innerWidth": 844,
+        "innerHeight": 390
+      },
+      "page": {
+        "scrollWidth": 844,
+        "scrollHeight": 390
+      },
+      "overflow": {
+        "horizontal": false,
+        "vertical": false
+      },
+      "buildBadge": {
+        "top": 355,
+        "right": 760,
+        "bottom": 374,
+        "left": 688.328125,
+        "width": 71.671875,
+        "height": 19
+      },
+      "stage": {
+        "top": 7,
+        "right": 767,
+        "bottom": 381,
+        "left": 7,
+        "width": 760,
+        "height": 374
+      },
+      "rail": {
+        "top": 7,
+        "right": 837,
+        "bottom": 381,
+        "left": 771,
+        "width": 66,
+        "height": 374
+      },
+      "openPanel": {
+        "top": 8,
+        "right": 766,
+        "bottom": 380,
+        "left": 508,
+        "width": 258,
+        "height": 372
+      },
+      "arrangementScroll": {
+        "rect": {
+          "top": 14,
+          "right": 760,
+          "bottom": 374,
+          "left": 14,
+          "width": 746,
+          "height": 360
+        },
+        "scrollLeft": 0,
+        "scrollTop": 0,
+        "clientWidth": 746,
+        "scrollWidth": 1530,
+        "clientHeight": 360,
+        "scrollHeight": 525
+      },
+      "firstLaneMeta": {
+        "top": 14,
+        "right": 72,
+        "bottom": 72,
+        "left": 14,
+        "width": 58,
+        "height": 58
+      },
+      "noteLaneMeta": {
+        "top": 82,
+        "right": 72,
+        "bottom": 128.5625,
+        "left": 14,
+        "width": 58,
+        "height": 46.5625
+      },
+      "toolkitLaneMeta": {
+        "top": 478.5625,
+        "right": 72,
+        "bottom": 536.5625,
+        "left": 14,
+        "width": 58,
+        "height": 58
+      },
+      "firstVisibleCell": {
+        "top": 14,
+        "right": 162,
+        "bottom": 72,
+        "left": 76,
+        "width": 86,
+        "height": 58
+      },
+      "lastVisibleCell": {
+        "top": 342.5625,
+        "right": 806,
+        "bottom": 400.5625,
+        "left": 720,
+        "width": 86,
+        "height": 58
+      },
+      "panelHeader": {
+        "top": 21,
+        "right": 751,
+        "bottom": 55,
+        "left": 519,
+        "width": 232,
+        "height": 34
+      },
+      "panelContent": {
+        "top": 21,
+        "right": 751,
+        "bottom": 335.75,
+        "left": 519,
+        "width": 232,
+        "height": 314.75
+      },
+      "panelActions": {
+        "top": 24,
+        "right": 751,
+        "bottom": 52,
+        "left": 699.953125,
+        "width": 51.046875,
+        "height": 28
+      },
+      "masterButton": {
+        "top": 66,
+        "right": 827,
+        "bottom": 112,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "masterButtonText": {
+        "top": 85.65625,
+        "right": 816.15625,
+        "bottom": 93.34375,
+        "left": 791.828125,
+        "width": 24.328125,
+        "height": 7.6875
+      },
+      "tempoButton": {
+        "top": 118,
+        "right": 827,
+        "bottom": 164,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "tempoButtonText": {
+        "top": 132.59375,
+        "right": 815.765625,
+        "bottom": 143.5625,
+        "left": 792.234375,
+        "width": 23.53125,
+        "height": 10.96875
+      },
+      "tempoButtonMeter": {
+        "top": 144.5625,
+        "right": 810,
+        "bottom": 150.390625,
+        "left": 797.984375,
+        "width": 12.015625,
+        "height": 5.828125
+      },
+      "masterMeterCard": null,
+      "tempoHeroCard": {
+        "top": 62,
+        "right": 751,
+        "bottom": 124,
+        "left": 519,
+        "width": 232,
+        "height": 62
+      },
+      "cpuStatsCard": null,
+      "crashLogCard": null,
+      "storageField": null,
+      "storageSaveButton": null,
+      "storageListCard": null,
+      "modalPanel": null,
+      "modalHeader": null,
+      "modalBody": null,
+      "overlayHeader": null,
+      "overlayActions": null,
+      "overlayGrid": null,
+      "overlayFirstCard": null,
+      "editorTools": null,
+      "laneGrid": null,
+      "firstStep": null
+    },
+    {
+      "name": "06-cpu-open",
+      "viewport": {
+        "innerWidth": 844,
+        "innerHeight": 390
+      },
+      "page": {
+        "scrollWidth": 844,
+        "scrollHeight": 390
+      },
+      "overflow": {
+        "horizontal": false,
+        "vertical": false
+      },
+      "buildBadge": {
+        "top": 355,
+        "right": 760,
+        "bottom": 374,
+        "left": 688.328125,
+        "width": 71.671875,
+        "height": 19
+      },
+      "stage": {
+        "top": 7,
+        "right": 767,
+        "bottom": 381,
+        "left": 7,
+        "width": 760,
+        "height": 374
+      },
+      "rail": {
+        "top": 7,
+        "right": 837,
+        "bottom": 381,
+        "left": 771,
+        "width": 66,
+        "height": 374
+      },
+      "openPanel": {
+        "top": 8,
+        "right": 766,
+        "bottom": 380,
+        "left": 508,
+        "width": 258,
+        "height": 372
+      },
+      "arrangementScroll": {
+        "rect": {
+          "top": 14,
+          "right": 760,
+          "bottom": 374,
+          "left": 14,
+          "width": 746,
+          "height": 360
+        },
+        "scrollLeft": 0,
+        "scrollTop": 0,
+        "clientWidth": 746,
+        "scrollWidth": 1530,
+        "clientHeight": 360,
+        "scrollHeight": 525
+      },
+      "firstLaneMeta": {
+        "top": 14,
+        "right": 72,
+        "bottom": 72,
+        "left": 14,
+        "width": 58,
+        "height": 58
+      },
+      "noteLaneMeta": {
+        "top": 82,
+        "right": 72,
+        "bottom": 128.5625,
+        "left": 14,
+        "width": 58,
+        "height": 46.5625
+      },
+      "toolkitLaneMeta": {
+        "top": 478.5625,
+        "right": 72,
+        "bottom": 536.5625,
+        "left": 14,
+        "width": 58,
+        "height": 58
+      },
+      "firstVisibleCell": {
+        "top": 14,
+        "right": 162,
+        "bottom": 72,
+        "left": 76,
+        "width": 86,
+        "height": 58
+      },
+      "lastVisibleCell": {
+        "top": 342.5625,
+        "right": 806,
+        "bottom": 400.5625,
+        "left": 720,
+        "width": 86,
+        "height": 58
+      },
+      "panelHeader": {
+        "top": 21,
+        "right": 751,
+        "bottom": 55,
+        "left": 519,
+        "width": 232,
+        "height": 34
+      },
+      "panelContent": {
+        "top": 21,
+        "right": 751,
+        "bottom": 363,
+        "left": 519,
+        "width": 232,
+        "height": 342
+      },
+      "panelActions": {
+        "top": 24,
+        "right": 751,
+        "bottom": 52,
+        "left": 699.953125,
+        "width": 51.046875,
+        "height": 28
+      },
+      "masterButton": {
+        "top": 66,
+        "right": 827,
+        "bottom": 112,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "masterButtonText": {
+        "top": 85.65625,
+        "right": 816.15625,
+        "bottom": 93.34375,
+        "left": 791.828125,
+        "width": 24.328125,
+        "height": 7.6875
+      },
+      "tempoButton": {
+        "top": 118,
+        "right": 827,
+        "bottom": 164,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "tempoButtonText": {
+        "top": 132.59375,
+        "right": 815.765625,
+        "bottom": 143.5625,
+        "left": 792.234375,
+        "width": 23.53125,
+        "height": 10.96875
+      },
+      "tempoButtonMeter": {
+        "top": 144.5625,
+        "right": 810,
+        "bottom": 150.390625,
+        "left": 797.984375,
+        "width": 12.015625,
+        "height": 5.828125
+      },
+      "masterMeterCard": null,
+      "tempoHeroCard": null,
+      "cpuStatsCard": {
+        "top": 131,
+        "right": 751,
+        "bottom": 521.515625,
+        "left": 519,
+        "width": 232,
+        "height": 390.515625
+      },
+      "crashLogCard": {
+        "top": 528.515625,
+        "right": 751,
+        "bottom": 600.765625,
+        "left": 519,
+        "width": 232,
+        "height": 72.25
+      },
+      "storageField": null,
+      "storageSaveButton": null,
+      "storageListCard": null,
+      "modalPanel": null,
+      "modalHeader": null,
+      "modalBody": null,
+      "overlayHeader": null,
+      "overlayActions": null,
+      "overlayGrid": null,
+      "overlayFirstCard": null,
+      "editorTools": null,
+      "laneGrid": null,
+      "firstStep": null
+    },
+    {
+      "name": "07-storage-open",
+      "viewport": {
+        "innerWidth": 844,
+        "innerHeight": 390
+      },
+      "page": {
+        "scrollWidth": 844,
+        "scrollHeight": 390
+      },
+      "overflow": {
+        "horizontal": false,
+        "vertical": false
+      },
+      "buildBadge": {
+        "top": 355,
+        "right": 760,
+        "bottom": 374,
+        "left": 688.328125,
+        "width": 71.671875,
+        "height": 19
+      },
+      "stage": {
+        "top": 7,
+        "right": 767,
+        "bottom": 381,
+        "left": 7,
+        "width": 760,
+        "height": 374
+      },
+      "rail": {
+        "top": 7,
+        "right": 837,
+        "bottom": 381,
+        "left": 771,
+        "width": 66,
+        "height": 374
+      },
+      "openPanel": {
+        "top": 8,
+        "right": 766,
+        "bottom": 380,
+        "left": 508,
+        "width": 258,
+        "height": 372
+      },
+      "arrangementScroll": {
+        "rect": {
+          "top": 14,
+          "right": 760,
+          "bottom": 374,
+          "left": 14,
+          "width": 746,
+          "height": 360
+        },
+        "scrollLeft": 0,
+        "scrollTop": 0,
+        "clientWidth": 746,
+        "scrollWidth": 1530,
+        "clientHeight": 360,
+        "scrollHeight": 525
+      },
+      "firstLaneMeta": {
+        "top": 14,
+        "right": 72,
+        "bottom": 72,
+        "left": 14,
+        "width": 58,
+        "height": 58
+      },
+      "noteLaneMeta": {
+        "top": 82,
+        "right": 72,
+        "bottom": 128.5625,
+        "left": 14,
+        "width": 58,
+        "height": 46.5625
+      },
+      "toolkitLaneMeta": {
+        "top": 478.5625,
+        "right": 72,
+        "bottom": 536.5625,
+        "left": 14,
+        "width": 58,
+        "height": 58
+      },
+      "firstVisibleCell": {
+        "top": 14,
+        "right": 162,
+        "bottom": 72,
+        "left": 76,
+        "width": 86,
+        "height": 58
+      },
+      "lastVisibleCell": {
+        "top": 342.5625,
+        "right": 806,
+        "bottom": 400.5625,
+        "left": 720,
+        "width": 86,
+        "height": 58
+      },
+      "panelHeader": {
+        "top": 21,
+        "right": 751,
+        "bottom": 55,
+        "left": 519,
+        "width": 232,
+        "height": 34
+      },
+      "panelContent": {
+        "top": 21,
+        "right": 751,
+        "bottom": 219.65625,
+        "left": 519,
+        "width": 232,
+        "height": 198.65625
+      },
+      "panelActions": {
+        "top": 24,
+        "right": 751,
+        "bottom": 52,
+        "left": 699.953125,
+        "width": 51.046875,
+        "height": 28
+      },
+      "masterButton": {
+        "top": 66,
+        "right": 827,
+        "bottom": 112,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "masterButtonText": {
+        "top": 85.65625,
+        "right": 816.15625,
+        "bottom": 93.34375,
+        "left": 791.828125,
+        "width": 24.328125,
+        "height": 7.6875
+      },
+      "tempoButton": {
+        "top": 118,
+        "right": 827,
+        "bottom": 164,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "tempoButtonText": {
+        "top": 132.59375,
+        "right": 815.765625,
+        "bottom": 143.5625,
+        "left": 792.234375,
+        "width": 23.53125,
+        "height": 10.96875
+      },
+      "tempoButtonMeter": {
+        "top": 144.5625,
+        "right": 810,
+        "bottom": 150.390625,
+        "left": 797.984375,
+        "width": 12.015625,
+        "height": 5.828125
+      },
+      "masterMeterCard": null,
+      "tempoHeroCard": null,
+      "cpuStatsCard": null,
+      "crashLogCard": null,
+      "storageField": {
+        "top": 62,
+        "right": 751,
+        "bottom": 124.53125,
+        "left": 519,
+        "width": 232,
+        "height": 62.53125
+      },
+      "storageSaveButton": {
+        "top": 131.53125,
+        "right": 751,
+        "bottom": 171.125,
+        "left": 519,
+        "width": 232,
+        "height": 39.59375
+      },
+      "storageListCard": {
+        "top": 178.125,
+        "right": 751,
+        "bottom": 219.65625,
+        "left": 519,
+        "width": 232,
+        "height": 41.53125
+      },
+      "modalPanel": null,
+      "modalHeader": null,
+      "modalBody": null,
+      "overlayHeader": null,
+      "overlayActions": null,
+      "overlayGrid": null,
+      "overlayFirstCard": null,
+      "editorTools": null,
+      "laneGrid": null,
+      "firstStep": null
+    },
+    {
+      "name": "08-mixer-open",
+      "viewport": {
+        "innerWidth": 844,
+        "innerHeight": 390
+      },
+      "page": {
+        "scrollWidth": 844,
+        "scrollHeight": 390
+      },
+      "overflow": {
+        "horizontal": false,
+        "vertical": false
+      },
+      "buildBadge": {
+        "top": 355,
+        "right": 760,
+        "bottom": 374,
+        "left": 688.328125,
+        "width": 71.671875,
+        "height": 19
+      },
+      "stage": {
+        "top": 7,
+        "right": 767,
+        "bottom": 381,
+        "left": 7,
+        "width": 760,
+        "height": 374
+      },
+      "rail": {
+        "top": 7,
+        "right": 837,
+        "bottom": 381,
+        "left": 771,
+        "width": 66,
+        "height": 374
+      },
+      "openPanel": null,
+      "arrangementScroll": {
+        "rect": {
+          "top": 14,
+          "right": 760,
+          "bottom": 374,
+          "left": 14,
+          "width": 746,
+          "height": 360
+        },
+        "scrollLeft": 0,
+        "scrollTop": 0,
+        "clientWidth": 746,
+        "scrollWidth": 1530,
+        "clientHeight": 360,
+        "scrollHeight": 525
+      },
+      "firstLaneMeta": {
+        "top": 14,
+        "right": 72,
+        "bottom": 72,
+        "left": 14,
+        "width": 58,
+        "height": 58
+      },
+      "noteLaneMeta": {
+        "top": 82,
+        "right": 72,
+        "bottom": 128.5625,
+        "left": 14,
+        "width": 58,
+        "height": 46.5625
+      },
+      "toolkitLaneMeta": {
+        "top": 478.5625,
+        "right": 72,
+        "bottom": 536.5625,
+        "left": 14,
+        "width": 58,
+        "height": 58
+      },
+      "firstVisibleCell": {
+        "top": 14,
+        "right": 162,
+        "bottom": 72,
+        "left": 76,
+        "width": 86,
+        "height": 58
+      },
+      "lastVisibleCell": {
+        "top": 342.5625,
+        "right": 806,
+        "bottom": 400.5625,
+        "left": 720,
+        "width": 86,
+        "height": 58
+      },
+      "panelHeader": null,
+      "panelContent": null,
+      "panelActions": null,
+      "masterButton": {
+        "top": 66,
+        "right": 827,
+        "bottom": 112,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "masterButtonText": {
+        "top": 85.65625,
+        "right": 816.15625,
+        "bottom": 93.34375,
+        "left": 791.828125,
+        "width": 24.328125,
+        "height": 7.6875
+      },
+      "tempoButton": {
+        "top": 118,
+        "right": 827,
+        "bottom": 164,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "tempoButtonText": {
+        "top": 132.59375,
+        "right": 815.765625,
+        "bottom": 143.5625,
+        "left": 792.234375,
+        "width": 23.53125,
+        "height": 10.96875
+      },
+      "tempoButtonMeter": {
+        "top": 144.5625,
+        "right": 810,
+        "bottom": 150.390625,
+        "left": 797.984375,
+        "width": 12.015625,
+        "height": 5.828125
+      },
+      "masterMeterCard": null,
+      "tempoHeroCard": null,
+      "cpuStatsCard": null,
+      "crashLogCard": null,
+      "storageField": null,
+      "storageSaveButton": null,
+      "storageListCard": null,
+      "modalPanel": null,
+      "modalHeader": null,
+      "modalBody": null,
+      "overlayHeader": {
+        "top": 47,
+        "right": 557,
+        "bottom": 71,
+        "left": 22,
+        "width": 535,
+        "height": 24
+      },
+      "overlayActions": {
+        "top": 80,
+        "right": 557,
+        "bottom": 114,
+        "left": 22,
+        "width": 535,
+        "height": 34
+      },
+      "overlayGrid": {
+        "top": 121,
+        "right": 557,
+        "bottom": 366,
+        "left": 22,
+        "width": 535,
+        "height": 245
+      },
+      "overlayFirstCard": {
+        "top": 121,
+        "right": 264.40625,
+        "bottom": 366,
+        "left": 22,
+        "width": 242.40625,
+        "height": 245
+      },
+      "editorTools": null,
+      "laneGrid": null,
+      "firstStep": null
+    },
+    {
+      "name": "09-drum-editor",
+      "viewport": {
+        "innerWidth": 844,
+        "innerHeight": 390
+      },
+      "page": {
+        "scrollWidth": 844,
+        "scrollHeight": 390
+      },
+      "overflow": {
+        "horizontal": false,
+        "vertical": false
+      },
+      "buildBadge": {
+        "top": 355,
+        "right": 760,
+        "bottom": 374,
+        "left": 688.328125,
+        "width": 71.671875,
+        "height": 19
+      },
+      "stage": {
+        "top": 7,
+        "right": 767,
+        "bottom": 381,
+        "left": 7,
+        "width": 760,
+        "height": 374
+      },
+      "rail": {
+        "top": 7,
+        "right": 837,
+        "bottom": 381,
+        "left": 771,
+        "width": 66,
+        "height": 374
+      },
+      "openPanel": null,
+      "arrangementScroll": null,
+      "firstLaneMeta": null,
+      "noteLaneMeta": null,
+      "toolkitLaneMeta": null,
+      "firstVisibleCell": null,
+      "lastVisibleCell": null,
+      "panelHeader": null,
+      "panelContent": null,
+      "panelActions": null,
+      "masterButton": {
+        "top": 66,
+        "right": 827,
+        "bottom": 112,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "masterButtonText": {
+        "top": 85.65625,
+        "right": 816.15625,
+        "bottom": 93.34375,
+        "left": 791.828125,
+        "width": 24.328125,
+        "height": 7.6875
+      },
+      "tempoButton": {
+        "top": 118,
+        "right": 827,
+        "bottom": 164,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "tempoButtonText": {
+        "top": 132.59375,
+        "right": 815.765625,
+        "bottom": 143.5625,
+        "left": 792.234375,
+        "width": 23.53125,
+        "height": 10.96875
+      },
+      "tempoButtonMeter": {
+        "top": 144.5625,
+        "right": 810,
+        "bottom": 150.390625,
+        "left": 797.984375,
+        "width": 12.015625,
+        "height": 5.828125
+      },
+      "masterMeterCard": null,
+      "tempoHeroCard": null,
+      "cpuStatsCard": null,
+      "crashLogCard": null,
+      "storageField": null,
+      "storageSaveButton": null,
+      "storageListCard": null,
+      "modalPanel": null,
+      "modalHeader": null,
+      "modalBody": null,
+      "overlayHeader": null,
+      "overlayActions": null,
+      "overlayGrid": null,
+      "overlayFirstCard": null,
+      "editorTools": {
+        "top": 14,
+        "right": 133.796875,
+        "bottom": 49.53125,
+        "left": 14,
+        "width": 119.796875,
+        "height": 35.53125
+      },
+      "laneGrid": {
+        "top": 55.53125,
+        "right": 760,
+        "bottom": 374,
+        "left": 14,
+        "width": 746,
+        "height": 318.46875
+      },
+      "firstStep": {
+        "top": 55.53125,
+        "right": 102.8125,
+        "bottom": 159.015625,
+        "left": 62,
+        "width": 40.8125,
+        "height": 103.484375
+      }
+    },
+    {
+      "name": "10-kits-open",
+      "viewport": {
+        "innerWidth": 844,
+        "innerHeight": 390
+      },
+      "page": {
+        "scrollWidth": 844,
+        "scrollHeight": 390
+      },
+      "overflow": {
+        "horizontal": false,
+        "vertical": false
+      },
+      "buildBadge": {
+        "top": 355,
+        "right": 760,
+        "bottom": 374,
+        "left": 688.328125,
+        "width": 71.671875,
+        "height": 19
+      },
+      "stage": {
+        "top": 7,
+        "right": 767,
+        "bottom": 381,
+        "left": 7,
+        "width": 760,
+        "height": 374
+      },
+      "rail": {
+        "top": 7,
+        "right": 837,
+        "bottom": 381,
+        "left": 771,
+        "width": 66,
+        "height": 374
+      },
+      "openPanel": null,
+      "arrangementScroll": null,
+      "firstLaneMeta": null,
+      "noteLaneMeta": null,
+      "toolkitLaneMeta": null,
+      "firstVisibleCell": null,
+      "lastVisibleCell": null,
+      "panelHeader": null,
+      "panelContent": null,
+      "panelActions": null,
+      "masterButton": {
+        "top": 66,
+        "right": 827,
+        "bottom": 112,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "masterButtonText": {
+        "top": 85.65625,
+        "right": 816.15625,
+        "bottom": 93.34375,
+        "left": 791.828125,
+        "width": 24.328125,
+        "height": 7.6875
+      },
+      "tempoButton": {
+        "top": 118,
+        "right": 827,
+        "bottom": 164,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "tempoButtonText": {
+        "top": 132.59375,
+        "right": 815.765625,
+        "bottom": 143.5625,
+        "left": 792.234375,
+        "width": 23.53125,
+        "height": 10.96875
+      },
+      "tempoButtonMeter": {
+        "top": 144.5625,
+        "right": 810,
+        "bottom": 150.390625,
+        "left": 797.984375,
+        "width": 12.015625,
+        "height": 5.828125
+      },
+      "masterMeterCard": null,
+      "tempoHeroCard": null,
+      "cpuStatsCard": null,
+      "crashLogCard": null,
+      "storageField": null,
+      "storageSaveButton": null,
+      "storageListCard": null,
+      "modalPanel": {
+        "top": 60,
+        "right": 756,
+        "bottom": 366,
+        "left": 436,
+        "width": 320,
+        "height": 306
+      },
+      "modalHeader": {
+        "top": 75,
+        "right": 741,
+        "bottom": 167.546875,
+        "left": 451,
+        "width": 290,
+        "height": 92.546875
+      },
+      "modalBody": {
+        "top": 179.546875,
+        "right": 741,
+        "bottom": 351,
+        "left": 451,
+        "width": 290,
+        "height": 171.453125
+      },
+      "overlayHeader": null,
+      "overlayActions": null,
+      "overlayGrid": null,
+      "overlayFirstCard": null,
+      "editorTools": {
+        "top": 14,
+        "right": 133.796875,
+        "bottom": 49.53125,
+        "left": 14,
+        "width": 119.796875,
+        "height": 35.53125
+      },
+      "laneGrid": {
+        "top": 55.53125,
+        "right": 760,
+        "bottom": 374,
+        "left": 14,
+        "width": 746,
+        "height": 318.46875
+      },
+      "firstStep": {
+        "top": 55.53125,
+        "right": 102.8125,
+        "bottom": 159.015625,
+        "left": 62,
+        "width": 40.8125,
+        "height": 103.484375
+      }
+    },
+    {
+      "name": "11-kick-fx-open",
+      "viewport": {
+        "innerWidth": 844,
+        "innerHeight": 390
+      },
+      "page": {
+        "scrollWidth": 844,
+        "scrollHeight": 390
+      },
+      "overflow": {
+        "horizontal": false,
+        "vertical": false
+      },
+      "buildBadge": {
+        "top": 355,
+        "right": 760,
+        "bottom": 374,
+        "left": 688.328125,
+        "width": 71.671875,
+        "height": 19
+      },
+      "stage": {
+        "top": 7,
+        "right": 767,
+        "bottom": 381,
+        "left": 7,
+        "width": 760,
+        "height": 374
+      },
+      "rail": {
+        "top": 7,
+        "right": 837,
+        "bottom": 381,
+        "left": 771,
+        "width": 66,
+        "height": 374
+      },
+      "openPanel": null,
+      "arrangementScroll": null,
+      "firstLaneMeta": null,
+      "noteLaneMeta": null,
+      "toolkitLaneMeta": null,
+      "firstVisibleCell": null,
+      "lastVisibleCell": null,
+      "panelHeader": null,
+      "panelContent": null,
+      "panelActions": null,
+      "masterButton": {
+        "top": 66,
+        "right": 827,
+        "bottom": 112,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "masterButtonText": {
+        "top": 85.65625,
+        "right": 816.15625,
+        "bottom": 93.34375,
+        "left": 791.828125,
+        "width": 24.328125,
+        "height": 7.6875
+      },
+      "tempoButton": {
+        "top": 118,
+        "right": 827,
+        "bottom": 164,
+        "left": 781,
+        "width": 46,
+        "height": 46
+      },
+      "tempoButtonText": {
+        "top": 132.59375,
+        "right": 815.765625,
+        "bottom": 143.5625,
+        "left": 792.234375,
+        "width": 23.53125,
+        "height": 10.96875
+      },
+      "tempoButtonMeter": {
+        "top": 144.5625,
+        "right": 810,
+        "bottom": 150.390625,
+        "left": 797.984375,
+        "width": 12.015625,
+        "height": 5.828125
+      },
+      "masterMeterCard": null,
+      "tempoHeroCard": null,
+      "cpuStatsCard": null,
+      "crashLogCard": null,
+      "storageField": null,
+      "storageSaveButton": null,
+      "storageListCard": null,
+      "modalPanel": null,
+      "modalHeader": null,
+      "modalBody": null,
+      "overlayHeader": {
+        "top": 47,
+        "right": 557,
+        "bottom": 75,
+        "left": 22,
+        "width": 535,
+        "height": 28
+      },
+      "overlayActions": {
+        "top": 82,
+        "right": 557,
+        "bottom": 116,
+        "left": 22,
+        "width": 535,
+        "height": 34
+      },
+      "overlayGrid": {
+        "top": 123,
+        "right": 557,
+        "bottom": 366,
+        "left": 22,
+        "width": 535,
+        "height": 243
+      },
+      "overlayFirstCard": {
+        "top": 123,
+        "right": 264.40625,
+        "bottom": 340.015625,
+        "left": 22,
+        "width": 242.40625,
+        "height": 217.015625
+      },
+      "editorTools": {
+        "top": 14,
+        "right": 133.796875,
+        "bottom": 49.53125,
+        "left": 14,
+        "width": 119.796875,
+        "height": 35.53125
+      },
+      "laneGrid": {
+        "top": 55.53125,
+        "right": 760,
+        "bottom": 374,
+        "left": 14,
+        "width": 746,
+        "height": 318.46875
+      },
+      "firstStep": {
+        "top": 55.53125,
+        "right": 102.8125,
+        "bottom": 159.015625,
+        "left": 62,
+        "width": 40.8125,
+        "height": 103.484375
+      }
+    }
+  ],
+  "failures": []
+}

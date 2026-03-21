@@ -1,307 +1,427 @@
-import type {
-  DrumId,
-  GeneratedBeatIdea,
-  Pattern,
-  SequencerState,
-  SongBlock,
-  StepVelocity,
-} from "./model";
+import type { DrumId, LaneFxSettings, SequencerState } from "./model";
 import {
-  buildPatternFromIdeaRole,
-  createId,
-  createInitialState,
-  cycleVelocity,
-  duplicatePattern,
-  findPattern,
-  DRUM_IDS,
+  applySavedSession,
+  clampMasterVolume,
+  clampTempo,
+  createEmptyLane,
+  createLaneFxState,
+  createLaneSteps,
+  createSavedSession,
+  clampLaneFxSettings,
+  getActiveStepCount,
 } from "./model";
 
 export type SequencerAction =
   | {
-      type: "cycle-step";
-      patternId: string;
+      type: "toggle-step";
       drumId: DrumId;
       stepIndex: number;
+    }
+  | {
+      type: "set-step";
+      drumId: DrumId;
+      stepIndex: number;
+      active: boolean;
+    }
+  | {
+      type: "clear-pattern";
     }
   | {
       type: "set-tempo";
       tempo: number;
     }
   | {
-      type: "set-swing";
-      swing: number;
+      type: "set-master-volume";
+      volume: number;
     }
   | {
-      type: "select-pattern";
-      patternId: string;
-    }
-  | {
-      type: "duplicate-pattern";
-      patternId: string;
-    }
-  | {
-      type: "set-transport-mode";
-      mode: SequencerState["transportMode"];
-    }
-  | {
-      type: "add-arranger-block";
-    }
-  | {
-      type: "update-arranger-block";
-      blockId: string;
-      patch: Partial<SongBlock>;
-    }
-  | {
-      type: "move-arranger-block";
-      blockId: string;
-      direction: "left" | "right";
-    }
-  | {
-      type: "remove-arranger-block";
-      blockId: string;
+      type: "set-meter";
+      meter: SequencerState["meter"];
     }
   | {
       type: "set-active-kit";
       kitId: string;
     }
   | {
-      type: "import-sample";
+      type: "set-lane-volume";
       drumId: DrumId;
-      fileName: string;
-      previewUrl: string;
+      volume: number;
     }
   | {
-      type: "set-midi-mode";
-      enabled: boolean;
-    }
-  | {
-      type: "set-midi-mapping";
+      type: "set-lane-pitch";
       drumId: DrumId;
-      note: number;
+      pitch: number;
     }
   | {
-      type: "apply-generated-idea";
-      idea: GeneratedBeatIdea;
+      type: "set-lane-low";
+      drumId: DrumId;
+      low: number;
+    }
+  | {
+      type: "set-lane-mid";
+      drumId: DrumId;
+      mid: number;
+    }
+  | {
+      type: "set-lane-high";
+      drumId: DrumId;
+      high: number;
+    }
+  | {
+      type: "set-lane-sample-cut";
+      drumId: DrumId;
+      sampleCut: number;
+    }
+  | {
+      type: "set-lane-delay";
+      drumId: DrumId;
+      delay: number;
+    }
+  | {
+      type: "set-lane-delay-feedback";
+      drumId: DrumId;
+      delayFeedback: number;
+    }
+  | {
+      type: "set-lane-reverb";
+      drumId: DrumId;
+      reverb: number;
+    }
+  | {
+      type: "set-lane-reverb-room-size";
+      drumId: DrumId;
+      reverbRoomSize: number;
+    }
+  | {
+      type: "set-lane-distortion";
+      drumId: DrumId;
+      distortion: number;
+    }
+  | {
+      type: "set-lane-distortion-type";
+      drumId: DrumId;
+      distortionType: LaneFxSettings["distortionType"];
+    }
+  | {
+      type: "set-lane-drive-type";
+      drumId: DrumId;
+      driveType: LaneFxSettings["driveType"];
+    }
+  | {
+      type: "set-lane-delay-time";
+      drumId: DrumId;
+      delayTime: LaneFxSettings["delayTime"];
+    }
+  | {
+      type: "set-lane-delay-type";
+      drumId: DrumId;
+      delayType: LaneFxSettings["delayType"];
+    }
+  | {
+      type: "set-lane-reverb-type";
+      drumId: DrumId;
+      reverbType: LaneFxSettings["reverbType"];
+    }
+  | {
+      type: "reset-lane-fx";
+      drumId: DrumId;
+    }
+  | {
+      type: "toggle-lane-mute";
+      drumId: DrumId;
+    }
+  | {
+      type: "toggle-lane-solo";
+      drumId: DrumId;
+    }
+  | {
+      type: "set-session-name";
+      name: string;
+    }
+  | {
+      type: "select-saved-session";
+      sessionId: string | null;
+    }
+  | {
+      type: "save-session";
+    }
+  | {
+      type: "load-selected-session";
+    }
+  | {
+      type: "delete-selected-session";
     };
-
-function updatePattern(
-  patterns: Pattern[],
-  patternId: string,
-  updater: (pattern: Pattern) => Pattern,
-): Pattern[] {
-  return patterns.map((pattern) =>
-    pattern.id === patternId ? updater(pattern) : pattern,
-  );
-}
-
-function clampVelocity(value: number): StepVelocity {
-  if (value >= 127) {
-    return 127;
-  }
-  if (value >= 104) {
-    return 104;
-  }
-  if (value > 0) {
-    return 72;
-  }
-  return 0;
-}
 
 export function reducer(
   state: SequencerState,
   action: SequencerAction,
 ): SequencerState {
   switch (action.type) {
-    case "cycle-step":
+    case "toggle-step": {
+      if (action.stepIndex < 0 || action.stepIndex >= getActiveStepCount(state.meter)) {
+        return state;
+      }
+
+      const laneSteps = createLaneSteps(state.laneSteps);
+      laneSteps[action.drumId][action.stepIndex] = !laneSteps[action.drumId][action.stepIndex];
+
       return {
         ...state,
-        patterns: updatePattern(state.patterns, action.patternId, (pattern) => {
-          const nextPattern = structuredClone(pattern);
-          const lane = nextPattern.laneSteps[action.drumId];
-          const currentCell = lane[action.stepIndex];
-          lane[action.stepIndex] = {
-            velocity: cycleVelocity(currentCell.velocity),
-          };
-          return nextPattern;
+        laneSteps,
+      };
+    }
+    case "set-step": {
+      if (action.stepIndex < 0 || action.stepIndex >= getActiveStepCount(state.meter)) {
+        return state;
+      }
+
+      if (state.laneSteps[action.drumId][action.stepIndex] === action.active) {
+        return state;
+      }
+
+      const laneSteps = createLaneSteps(state.laneSteps);
+      laneSteps[action.drumId][action.stepIndex] = action.active;
+
+      return {
+        ...state,
+        laneSteps,
+      };
+    }
+    case "clear-pattern":
+      return {
+        ...state,
+        laneSteps: createLaneSteps({
+          kick: createEmptyLane(),
+          snare: createEmptyLane(),
+          hiHat: createEmptyLane(),
         }),
       };
     case "set-tempo":
       return {
         ...state,
-        tempo: Math.min(170, Math.max(72, Math.round(action.tempo))),
+        tempo: clampTempo(action.tempo),
       };
-    case "set-swing":
+    case "set-master-volume":
       return {
         ...state,
-        swing: Number(action.swing.toFixed(2)),
+        masterVolume: clampMasterVolume(action.volume),
       };
-    case "select-pattern":
+    case "set-meter":
       return {
         ...state,
-        activePatternId: action.patternId,
-      };
-    case "duplicate-pattern": {
-      const source = findPattern(state.patterns, action.patternId);
-      if (!source) {
-        return state;
-      }
-      const clone = duplicatePattern(source);
-      return {
-        ...state,
-        patterns: [...state.patterns, clone],
-        activePatternId: clone.id,
-      };
-    }
-    case "set-transport-mode":
-      return {
-        ...state,
-        transportMode: action.mode,
-      };
-    case "add-arranger-block":
-      return {
-        ...state,
-        arrangerBlocks: [
-          ...state.arrangerBlocks,
-          {
-            id: createId("block"),
-            label: `Section ${state.arrangerBlocks.length + 1}`,
-            patternId: state.activePatternId,
-            repeats: 2,
-            transition: "hold",
-          },
-        ],
-      };
-    case "update-arranger-block":
-      return {
-        ...state,
-        arrangerBlocks: state.arrangerBlocks.map((block) =>
-          block.id === action.blockId ? { ...block, ...action.patch } : block,
-        ),
-      };
-    case "move-arranger-block": {
-      const index = state.arrangerBlocks.findIndex(
-        (block) => block.id === action.blockId,
-      );
-      if (index === -1) {
-        return state;
-      }
-
-      const directionOffset = action.direction === "left" ? -1 : 1;
-      const targetIndex = index + directionOffset;
-
-      if (targetIndex < 0 || targetIndex >= state.arrangerBlocks.length) {
-        return state;
-      }
-
-      const nextBlocks = [...state.arrangerBlocks];
-      const [movedBlock] = nextBlocks.splice(index, 1);
-      nextBlocks.splice(targetIndex, 0, movedBlock);
-
-      return {
-        ...state,
-        arrangerBlocks: nextBlocks,
-      };
-    }
-    case "remove-arranger-block":
-      return {
-        ...state,
-        arrangerBlocks: state.arrangerBlocks.filter(
-          (block) => block.id !== action.blockId,
-        ),
+        meter: action.meter,
       };
     case "set-active-kit":
       return {
         ...state,
         activeKitId: action.kitId,
       };
-    case "import-sample":
-      return {
-        ...state,
-        activeKitId: "kit-custom-user",
-        kits: state.kits.map((kit) =>
-          kit.id !== "kit-custom-user"
-            ? kit
-            : {
-                ...kit,
-                samples: {
-                  ...kit.samples,
-                  [action.drumId]: {
-                    ...kit.samples[action.drumId],
-                    label: action.fileName,
-                    url: action.previewUrl,
-                  },
-                },
-              },
-        ),
-      };
-    case "set-midi-mode":
-      return {
-        ...state,
-        midiModeEnabled: action.enabled,
-      };
-    case "set-midi-mapping":
-      return {
-        ...state,
-        midiMappings: {
-          ...state.midiMappings,
-          [action.drumId]: action.note,
-        },
-      };
-    case "apply-generated-idea": {
-      const mainPattern = buildPatternFromIdeaRole(action.idea.mainPattern, "main");
-      const fillPattern = buildPatternFromIdeaRole(action.idea.fillPattern, "fill");
-      const patternRoleMap = {
-        main: mainPattern.id,
-        fill: fillPattern.id,
-      } as const;
+    case "set-lane-volume":
+    case "set-lane-pitch":
+    case "set-lane-low":
+    case "set-lane-mid":
+    case "set-lane-high":
+    case "set-lane-sample-cut":
+    case "set-lane-delay":
+    case "set-lane-delay-feedback":
+    case "set-lane-reverb":
+    case "set-lane-reverb-room-size":
+    case "set-lane-distortion":
+    case "set-lane-distortion-type":
+    case "set-lane-drive-type":
+    case "set-lane-delay-time":
+    case "set-lane-delay-type":
+    case "set-lane-reverb-type":
+    case "reset-lane-fx": {
+      const laneFx = createLaneFxState(state.laneFx);
+      const nextLaneFx = laneFx[action.drumId];
+
+      if (action.type === "reset-lane-fx") {
+        laneFx[action.drumId] = clampLaneFxSettings();
+      } else {
+        laneFx[action.drumId] = updateLaneFx(nextLaneFx, action);
+      }
 
       return {
         ...state,
-        tempo: Math.round(action.idea.suggestedTempo),
-        swing: Number(action.idea.swing.toFixed(2)),
-        patterns: [
-          ...state.patterns.filter(
-            (pattern) =>
-              pattern.id !== mainPattern.id && pattern.id !== fillPattern.id,
-          ),
-          mainPattern,
-          fillPattern,
-        ],
-        activePatternId: mainPattern.id,
-        arrangerBlocks:
-          action.idea.arrangement.length > 0
-            ? action.idea.arrangement.map((section) => ({
-                id: createId("block"),
-                label: section.label,
-                patternId: patternRoleMap[section.patternRole],
-                repeats: section.repeats,
-                fillPatternId: section.fillOnLastRepeat
-                  ? patternRoleMap.fill
-                  : undefined,
-                transition: section.transition,
-              }))
-            : state.arrangerBlocks,
-        lastIdea: {
-          ...action.idea,
-          mainPattern: {
-            ...action.idea.mainPattern,
-            steps: Object.fromEntries(
-              DRUM_IDS.map((drumId) => [
-                drumId,
-                action.idea.mainPattern.steps[drumId].map((hit) => ({
-                  ...hit,
-                  velocity: clampVelocity(hit.velocity),
-                })),
-              ]),
-            ) as GeneratedBeatIdea["mainPattern"]["steps"],
+        laneFx,
+      };
+    }
+    case "toggle-lane-mute":
+      return {
+        ...state,
+        laneMix: {
+          ...state.laneMix,
+          [action.drumId]: {
+            ...state.laneMix[action.drumId],
+            muted: !state.laneMix[action.drumId].muted,
           },
         },
       };
+    case "toggle-lane-solo":
+      return {
+        ...state,
+        laneMix: {
+          ...state.laneMix,
+          [action.drumId]: {
+            ...state.laneMix[action.drumId],
+            soloed: !state.laneMix[action.drumId].soloed,
+          },
+        },
+      };
+    case "set-session-name":
+      return {
+        ...state,
+        sessionName: action.name.slice(0, 48),
+      };
+    case "select-saved-session":
+      return {
+        ...state,
+        selectedSessionId: action.sessionId,
+      };
+    case "save-session": {
+      const savedSession = createSavedSession(state);
+      const nextSavedSessions = [
+        savedSession,
+        ...state.savedSessions.filter((session) => session.id !== savedSession.id),
+      ];
+
+      return {
+        ...state,
+        sessionName: savedSession.name,
+        selectedSessionId: savedSession.id,
+        savedSessions: nextSavedSessions,
+      };
     }
+    case "load-selected-session": {
+      const selectedSession = state.savedSessions.find(
+        (session) => session.id === state.selectedSessionId,
+      );
+
+      return selectedSession ? applySavedSession(state, selectedSession) : state;
+    }
+    case "delete-selected-session": {
+      if (!state.selectedSessionId) {
+        return state;
+      }
+
+      return {
+        ...state,
+        selectedSessionId: null,
+        savedSessions: state.savedSessions.filter(
+          (session) => session.id !== state.selectedSessionId,
+        ),
+      };
+    }
+    default:
+      return state;
   }
 }
 
-export function createInitialSequencerState(): SequencerState {
-  return createInitialState();
-}
+function updateLaneFx(
+  laneFx: LaneFxSettings,
+  action:
+    | Extract<SequencerAction, { type: "set-lane-volume" }>
+    | Extract<SequencerAction, { type: "set-lane-pitch" }>
+    | Extract<SequencerAction, { type: "set-lane-low" }>
+    | Extract<SequencerAction, { type: "set-lane-mid" }>
+    | Extract<SequencerAction, { type: "set-lane-high" }>
+    | Extract<SequencerAction, { type: "set-lane-sample-cut" }>
+    | Extract<SequencerAction, { type: "set-lane-delay" }>
+    | Extract<SequencerAction, { type: "set-lane-delay-feedback" }>
+    | Extract<SequencerAction, { type: "set-lane-delay-time" }>
+    | Extract<SequencerAction, { type: "set-lane-delay-type" }>
+    | Extract<SequencerAction, { type: "set-lane-reverb" }>
+    | Extract<SequencerAction, { type: "set-lane-reverb-room-size" }>
+    | Extract<SequencerAction, { type: "set-lane-reverb-type" }>
+    | Extract<SequencerAction, { type: "set-lane-distortion" }>
+    | Extract<SequencerAction, { type: "set-lane-distortion-type" }>
+    | Extract<SequencerAction, { type: "set-lane-drive-type" }>
+): LaneFxSettings {
+  switch (action.type) {
+    case "set-lane-volume":
+      return clampLaneFxSettings({
+        ...laneFx,
+        volume: action.volume,
+      });
+    case "set-lane-pitch":
+      return clampLaneFxSettings({
+        ...laneFx,
+        pitch: action.pitch,
+      });
+    case "set-lane-low":
+      return clampLaneFxSettings({
+        ...laneFx,
+        low: action.low,
+      });
+    case "set-lane-mid":
+      return clampLaneFxSettings({
+        ...laneFx,
+        mid: action.mid,
+      });
+    case "set-lane-high":
+      return clampLaneFxSettings({
+        ...laneFx,
+        high: action.high,
+      });
+    case "set-lane-sample-cut":
+      return clampLaneFxSettings({
+        ...laneFx,
+        sampleCut: action.sampleCut,
+      });
+    case "set-lane-delay":
+      return clampLaneFxSettings({
+        ...laneFx,
+        delay: action.delay,
+      });
+    case "set-lane-delay-feedback":
+      return clampLaneFxSettings({
+        ...laneFx,
+        delayFeedback: action.delayFeedback,
+      });
+    case "set-lane-reverb":
+      return clampLaneFxSettings({
+        ...laneFx,
+        reverb: action.reverb,
+      });
+    case "set-lane-reverb-room-size":
+      return clampLaneFxSettings({
+        ...laneFx,
+        reverbRoomSize: action.reverbRoomSize,
+      });
+    case "set-lane-distortion":
+      return clampLaneFxSettings({
+        ...laneFx,
+        distortion: action.distortion,
+      });
+    case "set-lane-distortion-type":
+      return clampLaneFxSettings({
+        ...laneFx,
+        driveType: action.distortionType,
+        distortionType: action.distortionType,
+      });
+    case "set-lane-drive-type":
+      return clampLaneFxSettings({
+        ...laneFx,
+        driveType: action.driveType,
+        distortionType: action.driveType,
+      });
+    case "set-lane-delay-time":
+      return clampLaneFxSettings({
+        ...laneFx,
+        delayTime: action.delayTime,
+      });
+    case "set-lane-delay-type":
+      return clampLaneFxSettings({
+        ...laneFx,
+        delayType: action.delayType,
+      });
+    case "set-lane-reverb-type":
+      return clampLaneFxSettings({
+        ...laneFx,
+        reverbType: action.reverbType,
+      });
+  }
 
+  throw new Error("Unhandled lane FX action");
+}

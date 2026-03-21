@@ -1,19 +1,16 @@
 export const STEP_COUNT = 16;
+export const MIN_TEMPO = 60;
+export const MAX_TEMPO = 180;
+export const DEFAULT_SESSION_NAME = "Pocket Loop";
 
-export type DrumId =
-  | "kick"
-  | "snare"
-  | "closedHat"
-  | "openHat"
-  | "clap"
-  | "lowTom"
-  | "midTom"
-  | "crash";
-
-export type StepVelocity = 0 | 72 | 104 | 127;
-export type GrooveTone = "tight" | "loose" | "pushed" | "laid-back";
-export type TransitionStyle = "hold" | "lift" | "drop" | "fill";
-export type TransportMode = "pattern" | "song";
+export type DrumId = "kick" | "snare" | "hiHat";
+export type Meter = "4/4" | "3/4";
+export type DriveType = "warm" | "crunch" | "fuzz";
+export type DistortionType = DriveType;
+export type DelayType = "tight" | "tape" | "dub";
+export type ReverbType = "room" | "plate" | "hall";
+export type DelayTime = "1/16" | "1/8" | "3/16";
+export type LaneSteps = Record<DrumId, boolean[]>;
 
 export interface DrumDefinition {
   id: DrumId;
@@ -21,29 +18,6 @@ export interface DrumDefinition {
   shortName: string;
   icon: string;
   color: string;
-  midiNote: number;
-}
-
-export interface StepCell {
-  velocity: StepVelocity;
-}
-
-export interface Pattern {
-  id: string;
-  name: string;
-  laneSteps: Record<DrumId, StepCell[]>;
-  swing: number;
-  grooveTone: GrooveTone;
-  description: string;
-}
-
-export interface SongBlock {
-  id: string;
-  label: string;
-  patternId: string;
-  repeats: number;
-  fillPatternId?: string;
-  transition: TransitionStyle;
 }
 
 export interface KitSample {
@@ -58,60 +32,71 @@ export interface KitSample {
 export interface Kit {
   id: string;
   name: string;
-  vibe: "acoustic" | "electronic" | "custom";
+  vibe: "acoustic" | "electronic";
   description: string;
   samples: Record<DrumId, KitSample>;
   sourcePack: string;
   license: string;
 }
 
-export type MidiMapping = Record<DrumId, number>;
+export interface LaneFxSettings {
+  volume: number;
+  pitch: number;
+  low: number;
+  mid: number;
+  high: number;
+  sampleCut: number;
+  delay: number;
+  delayFeedback: number;
+  delayTime: DelayTime;
+  delayType: DelayType;
+  reverb: number;
+  reverbRoomSize: number;
+  reverbType: ReverbType;
+  distortion: number;
+  driveType: DriveType;
+  distortionType: DistortionType;
+}
 
-export interface PatternDraft {
+export type LaneFxState = Record<DrumId, LaneFxSettings>;
+
+export interface LaneMixSettings {
+  muted: boolean;
+  soloed: boolean;
+}
+
+export type LaneMixState = Record<DrumId, LaneMixSettings>;
+
+export interface SavedSession {
+  id: string;
   name: string;
-  grooveTone: GrooveTone;
-  description: string;
-  swing: number;
-  steps: Record<DrumId, Array<{ index: number; velocity: StepVelocity }>>;
-}
-
-export interface ArrangementDraft {
-  label: string;
-  patternRole: "main" | "fill";
-  repeats: number;
-  fillOnLastRepeat?: boolean;
-  transition: TransitionStyle;
-}
-
-export interface GeneratedBeatIdea {
-  summary: string;
-  suggestedTempo: number;
-  swing: number;
-  grooveTone: GrooveTone;
-  feel: string;
-  mainPattern: PatternDraft;
-  fillPattern: PatternDraft;
-  arrangement: ArrangementDraft[];
-}
-
-export interface PlaybackSlot {
-  pattern: Pattern;
-  label: string;
+  tempo: number;
+  masterVolume: number;
+  meter: Meter;
+  kitId: string;
+  laneSteps: LaneSteps;
+  laneFx: LaneFxState;
+  laneMix: LaneMixState;
+  savedAt: string;
 }
 
 export interface SequencerState {
   tempo: number;
-  swing: number;
-  patterns: Pattern[];
-  activePatternId: string;
-  arrangerBlocks: SongBlock[];
-  kits: Kit[];
+  masterVolume: number;
+  meter: Meter;
   activeKitId: string;
-  transportMode: TransportMode;
-  midiModeEnabled: boolean;
-  midiMappings: MidiMapping;
-  lastIdea?: GeneratedBeatIdea;
+  laneSteps: LaneSteps;
+  laneFx: LaneFxState;
+  laneMix: LaneMixState;
+  sessionName: string;
+  selectedSessionId: string | null;
+  savedSessions: SavedSession[];
 }
+
+const DEFAULT_DELAY_TIME: DelayTime = "1/8";
+const DEFAULT_DELAY_TYPE: DelayType = "tight";
+const DEFAULT_REVERB_TYPE: ReverbType = "room";
+const DEFAULT_DRIVE_TYPE: DriveType = "warm";
 
 export const DRUM_DEFINITIONS: DrumDefinition[] = [
   {
@@ -119,485 +104,510 @@ export const DRUM_DEFINITIONS: DrumDefinition[] = [
     name: "Kick",
     shortName: "K",
     icon: "◎",
-    color: "#ff8f5a",
-    midiNote: 36,
+    color: "#d95d39",
   },
   {
     id: "snare",
     name: "Snare",
     shortName: "S",
     icon: "◌",
-    color: "#ff5470",
-    midiNote: 38,
+    color: "#e76f51",
   },
   {
-    id: "closedHat",
-    name: "Closed Hat",
-    shortName: "CH",
+    id: "hiHat",
+    name: "Hi-Hat",
+    shortName: "H",
     icon: "∷",
-    color: "#ffd166",
-    midiNote: 42,
-  },
-  {
-    id: "openHat",
-    name: "Open Hat",
-    shortName: "OH",
-    icon: "⋰",
-    color: "#f4f1de",
-    midiNote: 46,
-  },
-  {
-    id: "clap",
-    name: "Clap",
-    shortName: "CL",
-    icon: "✦",
-    color: "#8ecae6",
-    midiNote: 39,
-  },
-  {
-    id: "lowTom",
-    name: "Low Tom",
-    shortName: "LT",
-    icon: "▣",
-    color: "#6ee7b7",
-    midiNote: 45,
-  },
-  {
-    id: "midTom",
-    name: "Mid Tom",
-    shortName: "MT",
-    icon: "▤",
-    color: "#38bdf8",
-    midiNote: 48,
-  },
-  {
-    id: "crash",
-    name: "Crash",
-    shortName: "CR",
-    icon: "✺",
-    color: "#c084fc",
-    midiNote: 49,
+    color: "#d1a037",
   },
 ];
 
-export const DRUM_IDS = DRUM_DEFINITIONS.map((definition) => definition.id);
+export const DRUM_IDS = DRUM_DEFINITIONS.map((definition) => definition.id) as DrumId[];
 
-const velocityCycle: StepVelocity[] = [0, 72, 104, 127];
+const FACTORY_SOURCE = "Sample Pi / Sonic Pi public-domain one-shots";
+const FACTORY_LICENSE = "CC0 / Public Domain";
 
-export function createId(prefix: string): string {
-  return `${prefix}-${Math.random().toString(36).slice(2, 10)}`;
-}
-
-export function createEmptyLane(): StepCell[] {
-  return Array.from({ length: STEP_COUNT }, () => ({ velocity: 0 }));
-}
-
-export function createEmptyPattern(
-  id: string,
-  name: string,
-  description: string,
-  swing = 0.1,
-  grooveTone: GrooveTone = "tight",
-): Pattern {
-  return {
-    id,
-    name,
-    description,
-    swing,
-    grooveTone,
-    laneSteps: Object.fromEntries(
-      DRUM_IDS.map((drumId) => [drumId, createEmptyLane()]),
-    ) as Record<DrumId, StepCell[]>,
-  };
-}
-
-export function cycleVelocity(current: StepVelocity): StepVelocity {
-  const currentIndex = velocityCycle.indexOf(current);
-  return velocityCycle[(currentIndex + 1) % velocityCycle.length];
-}
-
-function applyHits(
-  pattern: Pattern,
-  drumId: DrumId,
-  hits: Array<{ index: number; velocity: StepVelocity }>,
-): Pattern {
-  const nextPattern = structuredClone(pattern);
-  const lane = nextPattern.laneSteps[drumId];
-  for (const hit of hits) {
-    if (lane[hit.index]) {
-      lane[hit.index] = { velocity: hit.velocity };
-    }
-  }
-  return nextPattern;
-}
-
-function buildPatternFromDraft(id: string, draft: PatternDraft): Pattern {
-  let pattern = createEmptyPattern(
-    id,
-    draft.name,
-    draft.description,
-    draft.swing,
-    draft.grooveTone,
-  );
-  for (const drumId of DRUM_IDS) {
-    pattern = applyHits(pattern, drumId, draft.steps[drumId] ?? []);
-  }
-  return pattern;
-}
-
-function createFactoryKits(): Kit[] {
-  const acousticSource = "Sample Pi / Sonic Pi public-domain one-shots";
-  const electronicSource = "Sample Pi / Sonic Pi public-domain electronic hits";
-  const license = "CC0 / Public Domain";
-
-  const acoustic: Kit = {
+export const FACTORY_KITS: Kit[] = [
+  {
     id: "kit-acoustic-room",
     name: "Loft Acoustic",
     vibe: "acoustic",
-    description: "Dry room kit with real drum transients and bright cymbals.",
-    sourcePack: acousticSource,
-    license,
+    description: "Dry acoustic room kit with quick attack and light cymbal air.",
+    sourcePack: FACTORY_SOURCE,
+    license: FACTORY_LICENSE,
     samples: {
       kick: {
         drumId: "kick",
         label: "Bass Hard",
         url: "/samples/acoustic/kick.wav",
-        source: acousticSource,
-        license,
+        source: FACTORY_SOURCE,
+        license: FACTORY_LICENSE,
         attribution: "Sample Pi README credits Freesound contributors",
       },
       snare: {
         drumId: "snare",
         label: "Snare Hard",
         url: "/samples/acoustic/snare.wav",
-        source: acousticSource,
-        license,
+        source: FACTORY_SOURCE,
+        license: FACTORY_LICENSE,
         attribution: "Sample Pi README credits Freesound contributors",
       },
-      closedHat: {
-        drumId: "closedHat",
+      hiHat: {
+        drumId: "hiHat",
         label: "Closed Cymbal",
         url: "/samples/acoustic/closed-hat.wav",
-        source: acousticSource,
-        license,
-        attribution: "Sample Pi README credits Freesound contributors",
-      },
-      openHat: {
-        drumId: "openHat",
-        label: "Open Cymbal",
-        url: "/samples/acoustic/open-hat.wav",
-        source: acousticSource,
-        license,
-        attribution: "Sample Pi README credits Freesound contributors",
-      },
-      clap: {
-        drumId: "clap",
-        label: "Snap Accent",
-        url: "/samples/acoustic/clap.wav",
-        source: acousticSource,
-        license,
-        attribution: "Sample Pi README credits Freesound contributors",
-      },
-      lowTom: {
-        drumId: "lowTom",
-        label: "Low Tom Hard",
-        url: "/samples/acoustic/low-tom.wav",
-        source: acousticSource,
-        license,
-        attribution: "Sample Pi README credits Freesound contributors",
-      },
-      midTom: {
-        drumId: "midTom",
-        label: "Mid Tom Hard",
-        url: "/samples/acoustic/mid-tom.wav",
-        source: acousticSource,
-        license,
-        attribution: "Sample Pi README credits Freesound contributors",
-      },
-      crash: {
-        drumId: "crash",
-        label: "Crash Hard",
-        url: "/samples/acoustic/crash.wav",
-        source: acousticSource,
-        license,
+        source: FACTORY_SOURCE,
+        license: FACTORY_LICENSE,
         attribution: "Sample Pi README credits Freesound contributors",
       },
     },
-  };
-
-  const electronic: Kit = {
+  },
+  {
     id: "kit-electronic-neon",
     name: "Neon Circuit",
     vibe: "electronic",
-    description: "808-weighted electronic kit with synthetic body and sharper percussion.",
-    sourcePack: electronicSource,
-    license,
+    description: "808-weighted electronic kit with sharper top-end and synthetic body.",
+    sourcePack: FACTORY_SOURCE,
+    license: FACTORY_LICENSE,
     samples: {
       kick: {
         drumId: "kick",
         label: "808 Kick",
         url: "/samples/electronic/kick.wav",
-        source: electronicSource,
-        license,
+        source: FACTORY_SOURCE,
+        license: FACTORY_LICENSE,
         attribution: "Sample Pi README credits Freesound contributors",
       },
       snare: {
         drumId: "snare",
         label: "Elec Snare",
         url: "/samples/electronic/snare.wav",
-        source: electronicSource,
-        license,
+        source: FACTORY_SOURCE,
+        license: FACTORY_LICENSE,
         attribution: "Sample Pi README credits Freesound contributors",
       },
-      closedHat: {
-        drumId: "closedHat",
+      hiHat: {
+        drumId: "hiHat",
         label: "Tick Hat",
         url: "/samples/electronic/closed-hat.wav",
-        source: electronicSource,
-        license,
-        attribution: "Sample Pi README credits Freesound contributors",
-      },
-      openHat: {
-        drumId: "openHat",
-        label: "Elec Cymbal",
-        url: "/samples/electronic/open-hat.wav",
-        source: electronicSource,
-        license,
-        attribution: "Sample Pi README credits Freesound contributors",
-      },
-      clap: {
-        drumId: "clap",
-        label: "Pop Clap",
-        url: "/samples/electronic/clap.wav",
-        source: electronicSource,
-        license,
-        attribution: "Sample Pi README credits Freesound contributors",
-      },
-      lowTom: {
-        drumId: "lowTom",
-        label: "Fuzz Tom",
-        url: "/samples/electronic/low-tom.wav",
-        source: electronicSource,
-        license,
-        attribution: "Sample Pi README credits Freesound contributors",
-      },
-      midTom: {
-        drumId: "midTom",
-        label: "Bong Tom",
-        url: "/samples/electronic/mid-tom.wav",
-        source: electronicSource,
-        license,
-        attribution: "Sample Pi README credits Freesound contributors",
-      },
-      crash: {
-        drumId: "crash",
-        label: "Triangle Crash",
-        url: "/samples/electronic/crash.wav",
-        source: electronicSource,
-        license,
+        source: FACTORY_SOURCE,
+        license: FACTORY_LICENSE,
         attribution: "Sample Pi README credits Freesound contributors",
       },
     },
-  };
+  },
+];
 
-  const customTemplate: Kit = {
-    id: "kit-custom-user",
-    name: "Custom Vault",
-    vibe: "custom",
-    description: "Drop in your own sounds lane by lane and preview them instantly.",
-    sourcePack: "User imported",
-    license: "User supplied",
-    samples: Object.fromEntries(
-      DRUM_IDS.map((drumId) => [
-        drumId,
-        {
-          drumId,
-          label: "Empty slot",
-          url: "",
-          source: "User imported",
-          license: "User supplied",
-          attribution: "Imported in app",
-        },
-      ]),
-    ) as Record<DrumId, KitSample>,
-  };
-
-  return [acoustic, electronic, customTemplate];
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
 }
 
-export function createDefaultMidiMapping(): MidiMapping {
-  return Object.fromEntries(
-    DRUM_DEFINITIONS.map((definition) => [definition.id, definition.midiNote]),
-  ) as MidiMapping;
+function clampRange(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, Math.round(value)));
+}
+
+function isMeter(value: unknown): value is Meter {
+  return value === "4/4" || value === "3/4";
+}
+
+export function isDelayTime(value: unknown): value is DelayTime {
+  return value === "1/16" || value === "1/8" || value === "3/16";
+}
+
+export function isDelayType(value: unknown): value is DelayType {
+  return value === "tight" || value === "tape" || value === "dub";
+}
+
+export function isReverbType(value: unknown): value is ReverbType {
+  return value === "room" || value === "plate" || value === "hall";
+}
+
+export function isDriveType(value: unknown): value is DriveType {
+  return value === "warm" || value === "crunch" || value === "fuzz";
+}
+
+export function isDistortionType(value: unknown): value is DistortionType {
+  return isDriveType(value);
+}
+
+function normalizeDelayType(value: unknown): DelayType | null {
+  if (typeof value !== "string") {
+    return null;
+  }
+
+  const normalized = value.toLowerCase();
+  return isDelayType(normalized) ? normalized : null;
+}
+
+function normalizeReverbType(value: unknown): ReverbType | null {
+  if (typeof value !== "string") {
+    return null;
+  }
+
+  const normalized = value.toLowerCase();
+  return isReverbType(normalized) ? normalized : null;
+}
+
+function normalizeDriveType(value: unknown): DriveType | null {
+  if (typeof value !== "string") {
+    return null;
+  }
+
+  const normalized = value.toLowerCase();
+  return isDriveType(normalized) ? normalized : null;
+}
+
+export function createEmptyLane(): boolean[] {
+  return Array.from({ length: STEP_COUNT }, () => false);
+}
+
+export function createLaneSteps(
+  candidate?: Partial<Record<DrumId, Array<boolean | null | undefined>>> | LaneSteps | null,
+): LaneSteps {
+  return {
+    kick: createLane(candidate?.kick),
+    snare: createLane(candidate?.snare),
+    hiHat: createLane(candidate?.hiHat),
+  };
+}
+
+function createLane(candidate?: Array<boolean | null | undefined>): boolean[] {
+  return Array.from({ length: STEP_COUNT }, (_, stepIndex) => Boolean(candidate?.[stepIndex]));
+}
+
+export function clampTempo(tempo: number): number {
+  return clampRange(Number.isFinite(tempo) ? tempo : 118, MIN_TEMPO, MAX_TEMPO);
+}
+
+export function clampMasterVolume(volume: number): number {
+  return clampRange(Number.isFinite(volume) ? volume : 100, 0, 150);
+}
+
+export function getActiveStepCount(meter: Meter): number {
+  return meter === "3/4" ? 12 : STEP_COUNT;
+}
+
+export function createDefaultLaneFxSettings(): LaneFxSettings {
+  return {
+    volume: 100,
+    pitch: 0,
+    low: 0,
+    mid: 0,
+    high: 0,
+    sampleCut: 100,
+    delay: 0,
+    delayFeedback: 35,
+    delayTime: DEFAULT_DELAY_TIME,
+    delayType: DEFAULT_DELAY_TYPE,
+    reverb: 0,
+    reverbRoomSize: 45,
+    reverbType: DEFAULT_REVERB_TYPE,
+    distortion: 0,
+    driveType: DEFAULT_DRIVE_TYPE,
+    distortionType: DEFAULT_DRIVE_TYPE,
+  };
+}
+
+export function clampLaneFxSettings(candidate?: Partial<LaneFxSettings> | null): LaneFxSettings {
+  const defaults = createDefaultLaneFxSettings();
+  const driveType =
+    normalizeDriveType(candidate?.driveType) ??
+    normalizeDriveType(candidate?.distortionType) ??
+    defaults.driveType;
+
+  return {
+    volume: clampRange(
+      Number.isFinite(candidate?.volume) ? Number(candidate?.volume) : defaults.volume,
+      0,
+      150,
+    ),
+    pitch: clampRange(
+      Number.isFinite(candidate?.pitch) ? Number(candidate?.pitch) : defaults.pitch,
+      -12,
+      12,
+    ),
+    low: clampRange(
+      Number.isFinite(candidate?.low) ? Number(candidate?.low) : defaults.low,
+      -12,
+      12,
+    ),
+    mid: clampRange(
+      Number.isFinite(candidate?.mid) ? Number(candidate?.mid) : defaults.mid,
+      -12,
+      12,
+    ),
+    high: clampRange(
+      Number.isFinite(candidate?.high) ? Number(candidate?.high) : defaults.high,
+      -12,
+      12,
+    ),
+    sampleCut: clampRange(
+      Number.isFinite(candidate?.sampleCut) ? Number(candidate?.sampleCut) : defaults.sampleCut,
+      0,
+      100,
+    ),
+    delay: clampRange(
+      Number.isFinite(candidate?.delay) ? Number(candidate?.delay) : defaults.delay,
+      0,
+      100,
+    ),
+    delayFeedback: clampRange(
+      Number.isFinite(candidate?.delayFeedback)
+        ? Number(candidate?.delayFeedback)
+        : defaults.delayFeedback,
+      0,
+      100,
+    ),
+    delayTime: isDelayTime(candidate?.delayTime) ? candidate.delayTime : defaults.delayTime,
+    delayType: normalizeDelayType(candidate?.delayType) ?? defaults.delayType,
+    reverb: clampRange(
+      Number.isFinite(candidate?.reverb) ? Number(candidate?.reverb) : defaults.reverb,
+      0,
+      100,
+    ),
+    reverbRoomSize: clampRange(
+      Number.isFinite(candidate?.reverbRoomSize)
+        ? Number(candidate?.reverbRoomSize)
+        : defaults.reverbRoomSize,
+      0,
+      100,
+    ),
+    reverbType: normalizeReverbType(candidate?.reverbType) ?? defaults.reverbType,
+    distortion: clampRange(
+      Number.isFinite(candidate?.distortion) ? Number(candidate?.distortion) : defaults.distortion,
+      0,
+      100,
+    ),
+    driveType,
+    distortionType: driveType,
+  };
+}
+
+export function createLaneFxState(
+  candidate?: Partial<Record<DrumId, Partial<LaneFxSettings>>> | LaneFxState | null,
+): LaneFxState {
+  return {
+    kick: clampLaneFxSettings(candidate?.kick),
+    snare: clampLaneFxSettings(candidate?.snare),
+    hiHat: clampLaneFxSettings(candidate?.hiHat),
+  };
+}
+
+export function createDefaultLaneMixSettings(): LaneMixSettings {
+  return {
+    muted: false,
+    soloed: false,
+  };
+}
+
+function clampLaneMixSettings(candidate?: Partial<LaneMixSettings> | null): LaneMixSettings {
+  const defaults = createDefaultLaneMixSettings();
+
+  return {
+    muted: typeof candidate?.muted === "boolean" ? candidate.muted : defaults.muted,
+    soloed: typeof candidate?.soloed === "boolean" ? candidate.soloed : defaults.soloed,
+  };
+}
+
+export function createLaneMixState(
+  candidate?: Partial<Record<DrumId, Partial<LaneMixSettings>>> | LaneMixState | null,
+): LaneMixState {
+  return {
+    kick: clampLaneMixSettings(candidate?.kick),
+    snare: clampLaneMixSettings(candidate?.snare),
+    hiHat: clampLaneMixSettings(candidate?.hiHat),
+  };
+}
+
+export function getKitById(kitId: string): Kit | undefined {
+  return FACTORY_KITS.find((kit) => kit.id === kitId);
+}
+
+function createInitialLaneSteps(): LaneSteps {
+  return createLaneSteps({
+    kick: [
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+    ],
+    snare: [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+    ],
+    hiHat: [
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+    ],
+  });
 }
 
 export function createInitialState(): SequencerState {
-  const pocketDraft: PatternDraft = {
-    name: "Pocket Room",
-    description: "Acoustic verse groove with a little air on the hats.",
-    grooveTone: "laid-back",
-    swing: 0.12,
-    steps: {
-      kick: [
-        { index: 0, velocity: 127 },
-        { index: 7, velocity: 72 },
-        { index: 8, velocity: 104 },
-        { index: 12, velocity: 72 },
-      ],
-      snare: [
-        { index: 4, velocity: 104 },
-        { index: 12, velocity: 127 },
-      ],
-      closedHat: [
-        { index: 0, velocity: 72 },
-        { index: 2, velocity: 72 },
-        { index: 4, velocity: 72 },
-        { index: 6, velocity: 72 },
-        { index: 8, velocity: 72 },
-        { index: 10, velocity: 72 },
-        { index: 12, velocity: 72 },
-        { index: 14, velocity: 72 },
-      ],
-      openHat: [{ index: 15, velocity: 72 }],
-      clap: [{ index: 12, velocity: 72 }],
-      lowTom: [],
-      midTom: [],
-      crash: [{ index: 0, velocity: 72 }],
-    },
-  };
-
-  const fillDraft: PatternDraft = {
-    name: "Lift Fill",
-    description: "Short transition with tom lift and cymbal release.",
-    grooveTone: "pushed",
-    swing: 0.08,
-    steps: {
-      kick: [
-        { index: 0, velocity: 104 },
-        { index: 9, velocity: 72 },
-        { index: 11, velocity: 104 },
-      ],
-      snare: [
-        { index: 4, velocity: 104 },
-        { index: 10, velocity: 72 },
-        { index: 12, velocity: 127 },
-      ],
-      closedHat: [
-        { index: 0, velocity: 72 },
-        { index: 2, velocity: 72 },
-        { index: 4, velocity: 72 },
-        { index: 6, velocity: 72 },
-        { index: 8, velocity: 72 },
-      ],
-      openHat: [{ index: 15, velocity: 104 }],
-      clap: [],
-      lowTom: [
-        { index: 12, velocity: 104 },
-        { index: 14, velocity: 127 },
-      ],
-      midTom: [{ index: 13, velocity: 104 }],
-      crash: [{ index: 15, velocity: 127 }],
-    },
-  };
-
-  const pocket = buildPatternFromDraft("pattern-pocket-room", pocketDraft);
-  const fill = buildPatternFromDraft("pattern-lift-fill", fillDraft);
-  const kits = createFactoryKits();
-
   return {
     tempo: 118,
-    swing: 0.12,
-    patterns: [pocket, fill],
-    activePatternId: pocket.id,
-    arrangerBlocks: [
-      {
-        id: "block-intro",
-        label: "Intro",
-        patternId: pocket.id,
-        repeats: 2,
-        fillPatternId: fill.id,
-        transition: "lift",
-      },
-      {
-        id: "block-verse",
-        label: "Verse",
-        patternId: pocket.id,
-        repeats: 4,
-        fillPatternId: fill.id,
-        transition: "fill",
-      },
-    ],
-    kits,
-    activeKitId: kits[0].id,
-    transportMode: "pattern",
-    midiModeEnabled: false,
-    midiMappings: createDefaultMidiMapping(),
+    masterVolume: 100,
+    meter: "4/4",
+    activeKitId: FACTORY_KITS[0].id,
+    laneSteps: createInitialLaneSteps(),
+    laneFx: createLaneFxState(),
+    laneMix: createLaneMixState(),
+    sessionName: DEFAULT_SESSION_NAME,
+    selectedSessionId: null,
+    savedSessions: [],
   };
 }
 
-export function findPattern(
-  patterns: Pattern[],
-  patternId: string,
-): Pattern | undefined {
-  return patterns.find((pattern) => pattern.id === patternId);
+function sanitizeSessionName(name: unknown): string {
+  if (typeof name !== "string") {
+    return DEFAULT_SESSION_NAME;
+  }
+
+  const trimmed = name.trim().slice(0, 48);
+  return trimmed || DEFAULT_SESSION_NAME;
 }
 
-export function duplicatePattern(pattern: Pattern): Pattern {
+function createSessionId(name: string): string {
+  const slug = name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+  return slug || "session";
+}
+
+export function createSavedSession(state: SequencerState): SavedSession {
+  const name = sanitizeSessionName(state.sessionName);
+
   return {
-    ...structuredClone(pattern),
-    id: createId("pattern"),
-    name: `${pattern.name} Var`,
+    id: createSessionId(name),
+    name,
+    tempo: state.tempo,
+    masterVolume: state.masterVolume,
+    meter: state.meter,
+    kitId: getKitById(state.activeKitId)?.id ?? FACTORY_KITS[0].id,
+    laneSteps: createLaneSteps(state.laneSteps),
+    laneFx: createLaneFxState(state.laneFx),
+    laneMix: createLaneMixState(state.laneMix),
+    savedAt: new Date().toISOString(),
   };
 }
 
-export function buildPlaybackSequence(
-  patterns: Pattern[],
-  blocks: SongBlock[],
-  activePatternId: string,
-  mode: TransportMode,
-): PlaybackSlot[] {
-  if (mode === "pattern") {
-    const pattern = findPattern(patterns, activePatternId) ?? patterns[0];
-    return pattern ? [{ pattern, label: pattern.name }] : [];
-  }
-
-  const sequence: PlaybackSlot[] = [];
-
-  for (const block of blocks) {
-    const mainPattern = findPattern(patterns, block.patternId);
-    const fillPattern = block.fillPatternId
-      ? findPattern(patterns, block.fillPatternId)
-      : undefined;
-
-    if (!mainPattern) {
-      continue;
-    }
-
-    for (let repeat = 0; repeat < block.repeats; repeat += 1) {
-      const useFill = Boolean(
-        fillPattern && repeat === block.repeats - 1 && block.transition === "fill",
-      );
-
-      sequence.push({
-        pattern: useFill ? fillPattern! : mainPattern,
-        label: useFill ? `${block.label} Fill` : block.label,
-      });
-    }
-  }
-
-  if (sequence.length === 0) {
-    const fallback = findPattern(patterns, activePatternId) ?? patterns[0];
-    return fallback ? [{ pattern: fallback, label: fallback.name }] : [];
-  }
-
-  return sequence;
+export function applySavedSession(
+  state: SequencerState,
+  savedSession: SavedSession,
+): SequencerState {
+  return {
+    ...state,
+    tempo: clampTempo(savedSession.tempo),
+    masterVolume: clampMasterVolume(savedSession.masterVolume),
+    meter: savedSession.meter,
+    activeKitId: getKitById(savedSession.kitId)?.id ?? FACTORY_KITS[0].id,
+    laneSteps: createLaneSteps(savedSession.laneSteps),
+    laneFx: createLaneFxState(savedSession.laneFx),
+    laneMix: createLaneMixState(savedSession.laneMix),
+    sessionName: savedSession.name,
+    selectedSessionId: savedSession.id,
+  };
 }
 
-export function buildPatternFromIdeaRole(
-  draft: PatternDraft,
-  role: "main" | "fill",
-): Pattern {
-  const prefix = role === "main" ? "pattern-main" : "pattern-fill";
-  return buildPatternFromDraft(createId(prefix), draft);
+function restoreSavedSession(candidate: unknown): SavedSession | null {
+  if (!isRecord(candidate)) {
+    return null;
+  }
+
+  const name = sanitizeSessionName(candidate.name);
+  const id = typeof candidate.id === "string" && candidate.id ? candidate.id : createSessionId(name);
+
+  return {
+    id,
+    name,
+    tempo: clampTempo(typeof candidate.tempo === "number" ? candidate.tempo : 118),
+    masterVolume: clampMasterVolume(
+      typeof candidate.masterVolume === "number" ? candidate.masterVolume : 100,
+    ),
+    meter: isMeter(candidate.meter) ? candidate.meter : "4/4",
+    kitId:
+      typeof candidate.kitId === "string" && getKitById(candidate.kitId)
+        ? candidate.kitId
+        : FACTORY_KITS[0].id,
+    laneSteps: createLaneSteps(isRecord(candidate.laneSteps) ? (candidate.laneSteps as LaneSteps) : null),
+    laneFx: createLaneFxState(isRecord(candidate.laneFx) ? (candidate.laneFx as LaneFxState) : null),
+    laneMix: createLaneMixState(isRecord(candidate.laneMix) ? (candidate.laneMix as LaneMixState) : null),
+    savedAt: typeof candidate.savedAt === "string" ? candidate.savedAt : new Date().toISOString(),
+  };
 }
 
+export function restoreState(candidate: unknown): SequencerState {
+  const defaults = createInitialState();
+
+  if (!isRecord(candidate)) {
+    return defaults;
+  }
+
+  const savedSessions = Array.isArray(candidate.savedSessions)
+    ? candidate.savedSessions
+        .map((session) => restoreSavedSession(session))
+        .filter((session): session is SavedSession => session !== null)
+    : defaults.savedSessions;
+
+  const selectedSessionId =
+    typeof candidate.selectedSessionId === "string" ? candidate.selectedSessionId : null;
+
+  return {
+    tempo: clampTempo(typeof candidate.tempo === "number" ? candidate.tempo : defaults.tempo),
+    masterVolume: clampMasterVolume(
+      typeof candidate.masterVolume === "number" ? candidate.masterVolume : defaults.masterVolume,
+    ),
+    meter: isMeter(candidate.meter) ? candidate.meter : defaults.meter,
+    activeKitId:
+      typeof candidate.activeKitId === "string" && getKitById(candidate.activeKitId)
+        ? candidate.activeKitId
+        : defaults.activeKitId,
+    laneSteps: createLaneSteps(isRecord(candidate.laneSteps) ? (candidate.laneSteps as LaneSteps) : defaults.laneSteps),
+    laneFx: createLaneFxState(isRecord(candidate.laneFx) ? (candidate.laneFx as LaneFxState) : defaults.laneFx),
+    laneMix: createLaneMixState(isRecord(candidate.laneMix) ? (candidate.laneMix as LaneMixState) : defaults.laneMix),
+    sessionName: sanitizeSessionName(candidate.sessionName),
+    selectedSessionId,
+    savedSessions,
+  };
+}

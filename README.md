@@ -1,20 +1,24 @@
 # Musicbox
 
-`musicbox` is a macOS-first desktop drum sequencer built with `Tauri 2 + React + TypeScript + Rust`.
+`musicbox` is a browser-first loop workstation PWA built with `React + TypeScript + Vite`.
 
 Current scope in this branch:
-- polished multi-lane drum sequencer
-- arranger/song-block surface for beats and fills
-- acoustic and electronic factory kits sourced from `Sample Pi` public-domain material
-- lane-by-lane custom sample import
-- MIDI mapping surface
-- AI prompt-to-beat generation wired through the native backend
+- installable PWA shell
+- arrangement-first master view with `16` bars
+- reusable drum-loop lane plus a song-notes lane
+- arrangement `play/stop`, tempo, master volume, and `4/4` or `3/4`
+- arrangement loop `copy`, `move`, and `delete`
+- drums-lane mixer with `level`, `balance`, `EQ`, `compression`, `mute`, `solo`, and meter
+- drum-loop editor with `kick`, `snare`, and `hi-hat`
+- bundled acoustic and electronic kits
+- per-lane FX with typed `drive`, `delay`, and `reverb`
 
 ## Source Layout
 
-- `src/`: React UI, sequencer model, arranger, kit management, AI bridge, audio transport
-- `src-tauri/`: native shell, file persistence, MIDI diagnostics, OpenAI integration
+- `src/`: React UI, arrangement/sequencer state, and browser audio transport
+- `public/`: bundled sample assets plus PWA manifest and service worker
 - `.dev/`: engineering runtime and task state
+- `src-tauri/`: previous native shell artifacts, currently out of the active runtime path
 
 ## Development
 
@@ -24,37 +28,33 @@ Install frontend dependencies:
 npm install
 ```
 
-Run the frontend preview:
+Run the app locally:
 
 ```bash
 npm run dev
 ```
 
-Run tests:
+Run unit tests:
 
 ```bash
 npm test
 ```
 
-Run the desktop app once the Rust toolchain is available:
+Build the production PWA bundle:
 
 ```bash
-npm exec tauri dev
+npm run build
 ```
 
-## OpenAI Key
+Run the browser smoke tests:
 
-The native backend checks these locations in order:
-
-1. `OPENAI_API_KEY` in the environment
-2. `.env.local` in the repo root
-3. `.env` in the repo root
-4. candidate files under `/Users/dennistrue/engineering_system/`
-
-Keep keys local-only. `.env.local` and `.env` are ignored by git.
+```bash
+npm run test:e2e
+```
 
 ## Notes
 
-- This repo expects a local Rust toolchain because the desktop shell and backend commands are built with Tauri/Rust.
-- The native backend looks for `OPENAI_API_KEY` in the environment first, then local repo env files, then common config files inside `/Users/dennistrue/engineering_system/`.
-- The bundled factory-kit audio in this repo is sourced from the `Sample Pi` pack, whose README states the included samples are public-domain / CC0.
+- `3/4` keeps the full `16`-bar or `16`-step surfaces visible while only the first `12` positions are active.
+- Arrangement cells for drums are loop references, so matching bars share the same color family and the same underlying loop.
+- The current foundation only includes the drums instrument editor; additional instruments are planned on top of the arrangement layer.
+- The bundled acoustic/electronic audio in `public/samples` comes from the same `Sample Pi` material already present in the repo.

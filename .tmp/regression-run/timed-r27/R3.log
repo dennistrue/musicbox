@@ -1,0 +1,17 @@
+
+Running 8 tests using 1 worker
+
+(node:37518) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37518) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › tests/e2e/musicbox.spec.ts:149:1 › iphone portrait shows a rotate gate instead of the arrangement shell (678ms)
+  ✓  2 [chromium] › tests/e2e/musicbox.spec.ts:190:1 › human flow: shape a loop, save it, copy/move/delete it, then restore the arrangement (2.7s)
+  ✓  3 [chromium] › tests/e2e/musicbox.spec.ts:313:1 › human flow: master and mixer panes update routing and global mix state (1.9s)
+  ✓  4 [chromium] › tests/e2e/musicbox.spec.ts:435:1 › iphone 14 landscape fits the arrangement shell without page overflow and with internal scrolling (543ms)
+  ✓  5 [chromium] › tests/e2e/musicbox.spec.ts:530:1 › iphone 14 landscape keeps the drum editor and FX pane vertically balanced (3.4s)
+  ✓  6 [chromium] › tests/e2e/musicbox.spec.ts:705:1 › arrangement edge interactions keep selection and transport stable (4.5s)
+  ✓  7 [chromium] › tests/e2e/musicbox.spec.ts:805:1 › hard reload preserves workstation edits with panes closed and open (1.9s)
+  ✓  8 [chromium] › tests/e2e/musicbox.spec.ts:835:1 › playback stays live while panes are open and the arrangement scrolls (1.5s)
+
+  8 passed (18.5s)
