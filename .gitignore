@@ -7,3 +7,5 @@ src-tauri/target
 .env.local
 playwright-report
 test-results
+.tmp/
+docs/native-review-exports/latest/

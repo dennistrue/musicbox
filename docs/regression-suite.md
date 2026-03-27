@@ -18,28 +18,74 @@ Artifact note:
 1. `implemented` Portrait rotate gate appears on phone portrait and blocks the workstation shell.
 2. `implemented` Portrait rotate gate has no page overflow, no clipped artwork, and no hidden active controls behind it.
 3. `implemented` Arrangement home in iPhone 14 landscape has no dead zones large enough to suggest broken composition.
-4. `implemented` Arrangement home shows a compact right rail and a dominant main stage with correct width ratio.
-5. `implemented` Arrangement horizontal scroll exposes bars `1-8` first and can reach bars `9-16`.
+4. `implemented` Arrangement home uses a full-bleed arranger surface with compact upper-right overlay controls instead of a detached side rail.
+5. `implemented` Arrangement horizontal scroll exposes bars `1-8` first and then moves fluidly across later bars beyond `16` when the arrangement is extended, up to `32`.
 6. `implemented` Arrangement horizontal scroll clamps correctly at both ends and does not reveal broken empty gutters.
-7. `implemented` Arrangement vertical scroll reaches all dummy lanes and the notes lane.
-8. `implemented` Arrangement lane meta remains aligned with scrolled content during vertical scrolling.
-9. `implemented` Drum editor home uses the stage vertically with no oversized empty band above the grid.
-10. `implemented` Drum editor floating `Arrangement` and `Kits` controls do not push the sequencer grid downward.
-11. `implemented` `MSTR` pane opens without page overflow.
-12. `implemented` `MSTR` pane header, meter, sliders, and spectrum do not overlap.
-13. `implemented` `Tempo` pane opens without page overflow.
-14. `implemented` `Tempo` pane hero card, meter toggles, and slider fit without clipping or oversized title chrome.
-15. `implemented` `CPU` pane opens without page overflow.
-16. `implemented` `CPU` pane stats grid and crash-log section fit without collisions or truncated action buttons.
-17. `implemented` `Save / Load` pane opens without page overflow.
-18. `implemented` `Save / Load` pane shows field, save action, and at least one saved item without overlap.
-19. `implemented` Arrangement mixer overlay opens and stays attached to the stage visually.
-20. `implemented` Arrangement mixer header, action chips, and first control card do not collide.
-21. `implemented` Note editor overlay opens and keeps textarea plus close action visible.
-22. `implemented` Drum FX overlay opens and preserves a visible sequencer brim.
-23. `implemented` Drum FX overlay header and action row do not overlap or wrap into unreadability.
-24. `implemented` Kit selector opens and closes cleanly in the drum editor.
-25. `implemented` Build badge remains visible but unobtrusive across arrangement, editor, and overlay states.
+7. `implemented` Arrangement vertical scroll reaches all `8` lane slots, with only `4` visible in the baseline viewport.
+8. `implemented` Arrangement lane icons remain aligned with scrolled content during vertical scrolling.
+9. `implemented` Arrangement home keeps the overlaid control stack readable without falsely implying the arranger ends beneath it.
+10. `implemented` Arrangement home makes horizontal continuation beyond bar `8` and vertical continuation beyond the fourth visible lane obvious before the user scrolls, without using page indicators.
+11. `implemented` Empty lanes render as assignable slots with a single plus affordance and open a lane-selection dialog from the lane icon.
+12. `implemented` The extension affordance for bars beyond `16` renders as a full-height plus bar at the far-right edge of the scroll field, after the last bar with normal bar spacing rather than overlapping it or floating in the header.
+13. `implemented` The lane-selection dialog dismisses by tapping outside it and does not require a dedicated close button.
+14. `implemented` The pinned top bar band and left lane band soften scroll transitions with fades rather than hard clipping where content passes underneath.
+15. `implemented` Overlay control panes keep labels and chips on one line without awkward word breaks in the compact layout.
+16. `implemented` Once the arrangement reaches `32` bars, the extension affordance disappears and the far-right review state shows only bars `25-32`.
+17. `implemented` Dragging across the arrangement surface updates horizontal and vertical shell scroll locally without moving the pinned top and left chrome.
+18. `implemented` Tapping the far-right plus bar extends the arrangement from `16` to `24` to `32` bars in-session and then removes the plus bar at the ceiling.
+19. `implemented` Drum editor home uses the stage vertically with no oversized empty band above the grid.
+20. `implemented` Drum editor floating `Arrangement` and `Kits` controls do not push the sequencer grid downward.
+21. `implemented` `MSTR` pane opens without page overflow.
+22. `implemented` `MSTR` pane header, meter, sliders, and spectrum do not overlap.
+23. `implemented` `Tempo` pane opens without page overflow.
+24. `implemented` `Tempo` pane hero card, meter toggles, and slider fit without clipping or oversized title chrome.
+25. `implemented` `CPU` pane opens without page overflow.
+26. `implemented` `CPU` pane stats grid and crash-log section fit without collisions or truncated action buttons.
+27. `implemented` `Save / Load` pane opens without page overflow.
+28. `implemented` `Save / Load` pane shows field, save action, and at least one saved item without overlap.
+29. `implemented` Arrangement mixer overlay opens and stays attached to the stage visually.
+30. `implemented` Arrangement mixer header, action chips, and first control card do not collide.
+31. `implemented` Note editor overlay opens and keeps textarea plus close action visible.
+32. `implemented` Drum FX overlay opens and preserves a visible sequencer brim.
+33. `implemented` Drum FX overlay header and action row do not overlap or wrap into unreadability.
+34. `implemented` Kit selector opens and closes cleanly in the drum editor.
+35. `implemented` Build badge remains visible but unobtrusive across arrangement, editor, and overlay states.
+36. `implemented` Choosing an instrument from the lane-selection dialog immediately updates the lane card and arranger row styling in-session without reopening or redesigning the shell.
+37. `partial` Arrangement home on narrower real-device landscape widths scales arranger and overlay metrics down proportionally instead of forcing the full iPhone 14 baseline at all sizes.
+38. `partial` On iPhone, the arrangement now scrolls through a native scroll container instead of the earlier custom drag path, and pinned top/left chrome still tracks that scroll correctly on hardware, including vertical drags that begin on the pinned left band.
+39. `partial` The polished native shell keeps clearer visual separation between background atmosphere, arranger surface, pinned chrome, lane cards, and the graphite control rail on hardware without washing into one pale layer.
+40. `partial` On a tethered iPhone in landscape, the live shell should fill the screen edge-to-edge without black safe-area gutters, a visible left-side status-bar strip, or a root-alignment shift that shoves the arrangement baseline away from the export review geometry.
+41. `implemented` The simulator-first runtime review loop boots the dedicated iPhone simulator, forces landscape, and writes raw plus rotated screenshots so orientation and root-shell mismatches can be caught before tethered-phone review.
+42. `implemented` The native runtime baseline now launches at the proper `844x390` iPhone 14 landscape viewport in Simulator instead of a `480x320` compatibility-mode letterbox, so the arrangement shell and probe both render against the real phone-class canvas.
+43. `implemented` On the corrected `844x390` simulator runtime, the live arrangement shell now reuses the accepted baseline metrics closely enough that the left lane band, pinned header, and overlay control spacing match the export review baseline instead of drifting at the same viewport.
+44. `implemented` The compact control cluster now preserves a clearer hierarchy between the primary play button, quieter secondary rail buttons, and expanded pane surfaces while sitting more evenly centered in the landscape shell.
+45. `implemented` On iPhone 14 landscape runtime, interactive arrangement content now stays inside the safe area instead of underlapping the sensor housing while the atmospheric background still fills edge-to-edge.
+46. `implemented` The control-cluster pill keeps even button padding after inset changes, without the play or save buttons collapsing into the rail body.
+47. `implemented` Arrangement row backgrounds and section cells now share the same corner-radius language, so the first visible section no longer clashes with the row slab behind it.
+48. `implemented` Global rail panes now match the control-cluster height and use internal vertical scrolling when pane content exceeds that fixed height.
+49. `implemented` The pinned top-band treatment no longer throws a bright fixed horizontal separator line across the arrangement shell during scrolling.
+50. `partial` On iPhone 14 landscape runtime, the shell should feel full-screen at the left and right edges, with lane-band and rail visuals running naturally into safe-zone runoff/fades instead of reading as a clipped inset box.
+51. `partial` On iPhone 14 landscape runtime, both landscape orientations keep the left assigned-lane content and the right control cluster fully clear of the sensor-housing side while leaving only a minimal mirrored edge gap instead of pulling the rail far inward.
+52. `partial` The left assigned-lane edge now sits close enough to the device edge to avoid a broad gutter, and the right control cluster reads about one size step larger without losing its current edge placement.
+53. `partial` The four visible runtime rows now use most of the available vertical space instead of leaving a broad unused lower band, while the left instrument side stays close to the edge without clipping.
+54. `partial` When the iPhone 14 sensor housing is on the trailing side, the left lane band should still sit tight to the opposite edge instead of leaving a noticeable dead gutter, and the visible loop sections should keep enough horizontal stretch that they do not read as vertically squeezed.
+55. `partial` In the trailing-unsafe landscape orientation, the left lane side should sit nearly flush to the outer edge with only a tiny remaining buffer, and the visible loop sections should read materially wider than the post-bottom-fill pass instead of approaching square proportions.
+56. `partial` Assigned instrument lanes now open a compact lane-control pane with level, balance, EQ, and FX treatment that stays attached to the arrangement shell instead of becoming a full-screen modal.
+57. `partial` The native review/export set now includes a first fake-data drum editor home with a compact top tool row, three visible drum rows, a 16-step grid, and the persistent right rail still present.
+58. `partial` The first native drum editor now exposes a real empty-slot picker for adding pieces, and the sequencer rows stretch materially farther toward the right rail instead of stopping early.
+59. `partial` In the drum editor, a full downward scroll should bring the last fixed kit slot fully into view, `Settings` should sit beside `Arrangement` in the top-left chrome, and the left-side lane headers must stay clear of the sensor housing in the landscape orientation where that unsafe edge moves left.
+59. `partial` In the native drum editor, all 16 steps now remain fully visible before the rail footprint, and the kit-piece stack scrolls vertically once rows extend beyond the visible editor height, up to 8 total rows.
+60. `partial` In the native drum editor, the sequencer-to-rail gap now matches the lane-header-to-sequencer gap, and the editor always shows 8 total kit-piece slots with only the first 3 occupied by default.
+61. `partial` In the native drum editor, the eight-slot stack now scrolls all the way to the final placeholder rows, the rail-side gutter is tighter than the lane-side gutter, and `Kits` plus `Clear` now live inside a separate settings menu away from the control cluster.
+62. `partial` In the native drum editor, the loop title should stay visually centered after the toolbar move, and `Settings -> Kits` should open a sliding top-left kit pane that feels attached to the editor without crowding the persistent right rail.
+63. `partial` In the native drum editor, tapping an individual drum row should open a lane-specific controls pane with fake-data level, tone, FX, EQ, and replace/remove actions that stays attached to the left editor chrome without overwhelming the visible sequencer.
+64. `partial` In the native drum editor, row headers should open lane controls without a redundant params glyph, drum steps should toggle on tap and paint consistently on drag, and a simple playhead should remain visible without overwhelming the grid.
+65. `partial` In the native drum editor, the header playhead should stay centered on the matching numbered positions, while the row playhead should fully wrap the active step cell and remain clearly visible across all visible rows.
+66. `partial` In the native drum editor, empty slots should keep the plus-affordance `KIT` treatment, the piece picker should use most of the available pane height without bottom clipping, and dragging lane cards should show an insertion guide while supporting both occupied-slot and empty-slot drops without corrupting step data.
+67. `partial` In the native drum editor, ordinary vertical scrolling should still feel normal while the step grid remains paintable, long-press reorder should not hijack scroll, choosing a piece into an empty slot should keep that row in the exact tapped slot, dragging a filled lane onto an empty slot should land in that exact slot, and drag-near-edge auto-scroll should reveal lower targets.
+68. `partial` In the native drum editor, tapping a filled lane card should still open its lane-controls pane, while lane reorder only arms after a short hold and does not suppress ordinary row-list scrolling before that hold threshold is reached.
+69. `partial` In the native drum editor, vertical scrolling should also work naturally when started over the loop grid and occupied lane cards, once lane reorder is armed by the hold threshold the active lane icon should show a clear visual ring before the drag is released, and that armed state should clear again if the user releases without starting a real reorder drag.
+70. `partial` In the native drum editor, the kits pane, piece picker, and lane-controls pane should dismiss cleanly by tapping outside the pane without mutating the underlying sequencer rows behind them.
 
 ## Core Features, Actions, And Gestures
 26. `implemented` Restore autosaved workstation state on reload.
@@ -87,6 +133,11 @@ Artifact note:
 68. `implemented` Save named arrangements.
 69. `implemented` Load named arrangements.
 70. `implemented` Delete named arrangements.
+71. `partial` In the native shell, tapping a drums section now opens the first fake-data drum editor and the `Arrangement` action returns to the arrangement shell.
+72. `partial` In the native drum editor, tapping an empty kit slot opens a piece picker that fits fully in the viewport, and choosing a piece fills that slot immediately without leaving the editor.
+73. `partial` In the native drum editor, the lane-controls pane can replace or remove the active piece without corrupting the remaining slot order.
+74. `partial` In the native drum editor, dragging a lane card onto another row or empty slot reorders the fixed 8-slot kit stack while preserving per-row step data, without leaving dead gaps, and with enough auto-scroll to reach lower empty targets.
+75. `partial` The native drum editor now has direct preview coverage for default, kits, piece-picker, and lane-controls states so layout regressions can be caught without depending only on the simulator route.
 71. `implemented` Save/load round-trip preserves arrangement bars, notes, mixer state, lane FX, kit, meter, tempo, master volume, and master balance.
 72. `implemented` Save/load round-trip preserves selected loop color families and loop reuse relationships.
 73. `implemented` Empty or whitespace-only arrangement names are handled predictably.

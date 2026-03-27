@@ -1,0 +1,89 @@
+{
+  "" : {
+    "diagnostics" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/MusicboxNative-primary.dia",
+    "emit-module-dependencies" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/MusicboxNative-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/MusicboxNative-primary-emit-module.dia",
+    "pch" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/MusicboxNative-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/MusicboxNative-primary.swiftdeps"
+  },
+  "/Users/dennistrue/musicbox/native/ios/Sources/App/AppDelegate.swift" : {
+    "const-values" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/AppDelegate.swiftconstvalues",
+    "dependencies" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/AppDelegate.d",
+    "diagnostics" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/AppDelegate.dia",
+    "index-unit-output-path" : "/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/AppDelegate.o",
+    "llvm-bc" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/AppDelegate.bc",
+    "object" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/AppDelegate.o",
+    "swift-dependencies" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/AppDelegate.swiftdeps",
+    "swiftmodule" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/AppDelegate~partial.swiftmodule"
+  },
+  "/Users/dennistrue/musicbox/native/ios/Sources/App/LandscapeRuntimeHost.swift" : {
+    "const-values" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/LandscapeRuntimeHost.swiftconstvalues",
+    "dependencies" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/LandscapeRuntimeHost.d",
+    "diagnostics" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/LandscapeRuntimeHost.dia",
+    "index-unit-output-path" : "/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/LandscapeRuntimeHost.o",
+    "llvm-bc" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/LandscapeRuntimeHost.bc",
+    "object" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/LandscapeRuntimeHost.o",
+    "swift-dependencies" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/LandscapeRuntimeHost.swiftdeps",
+    "swiftmodule" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/LandscapeRuntimeHost~partial.swiftmodule"
+  },
+  "/Users/dennistrue/musicbox/native/ios/Sources/App/MusicboxRuntimeRootView.swift" : {
+    "const-values" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/MusicboxRuntimeRootView.swiftconstvalues",
+    "dependencies" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/MusicboxRuntimeRootView.d",
+    "diagnostics" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/MusicboxRuntimeRootView.dia",
+    "index-unit-output-path" : "/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/MusicboxRuntimeRootView.o",
+    "llvm-bc" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/MusicboxRuntimeRootView.bc",
+    "object" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/MusicboxRuntimeRootView.o",
+    "swift-dependencies" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/MusicboxRuntimeRootView.swiftdeps",
+    "swiftmodule" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/MusicboxRuntimeRootView~partial.swiftmodule"
+  },
+  "/Users/dennistrue/musicbox/native/ios/Sources/Features/Arrangement/ArrangementReviewFixtures.swift" : {
+    "const-values" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementReviewFixtures.swiftconstvalues",
+    "dependencies" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementReviewFixtures.d",
+    "diagnostics" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementReviewFixtures.dia",
+    "index-unit-output-path" : "/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementReviewFixtures.o",
+    "llvm-bc" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementReviewFixtures.bc",
+    "object" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementReviewFixtures.o",
+    "swift-dependencies" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementReviewFixtures.swiftdeps",
+    "swiftmodule" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementReviewFixtures~partial.swiftmodule"
+  },
+  "/Users/dennistrue/musicbox/native/ios/Sources/Features/Arrangement/ArrangementReviewGallery.swift" : {
+    "const-values" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementReviewGallery.swiftconstvalues",
+    "dependencies" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementReviewGallery.d",
+    "diagnostics" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementReviewGallery.dia",
+    "index-unit-output-path" : "/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementReviewGallery.o",
+    "llvm-bc" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementReviewGallery.bc",
+    "object" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementReviewGallery.o",
+    "swift-dependencies" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementReviewGallery.swiftdeps",
+    "swiftmodule" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementReviewGallery~partial.swiftmodule"
+  },
+  "/Users/dennistrue/musicbox/native/ios/Sources/Features/Arrangement/ArrangementShellScreen.swift" : {
+    "const-values" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementShellScreen.swiftconstvalues",
+    "dependencies" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementShellScreen.d",
+    "diagnostics" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementShellScreen.dia",
+    "index-unit-output-path" : "/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementShellScreen.o",
+    "llvm-bc" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementShellScreen.bc",
+    "object" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementShellScreen.o",
+    "swift-dependencies" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementShellScreen.swiftdeps",
+    "swiftmodule" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementShellScreen~partial.swiftmodule"
+  },
+  "/Users/dennistrue/musicbox/native/ios/Sources/Features/Arrangement/ArrangementSkeletonModels.swift" : {
+    "const-values" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementSkeletonModels.swiftconstvalues",
+    "dependencies" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementSkeletonModels.d",
+    "diagnostics" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementSkeletonModels.dia",
+    "index-unit-output-path" : "/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementSkeletonModels.o",
+    "llvm-bc" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementSkeletonModels.bc",
+    "object" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementSkeletonModels.o",
+    "swift-dependencies" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementSkeletonModels.swiftdeps",
+    "swiftmodule" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/ArrangementSkeletonModels~partial.swiftmodule"
+  },
+  "/Users/dennistrue/musicbox/native/ios/Sources/Features/DrumSequencer/DrumSequencerEditorView.swift" : {
+    "const-values" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/DrumSequencerEditorView.swiftconstvalues",
+    "dependencies" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/DrumSequencerEditorView.d",
+    "diagnostics" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/DrumSequencerEditorView.dia",
+    "index-unit-output-path" : "/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/DrumSequencerEditorView.o",
+    "llvm-bc" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/DrumSequencerEditorView.bc",
+    "object" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/DrumSequencerEditorView.o",
+    "swift-dependencies" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/DrumSequencerEditorView.swiftdeps",
+    "swiftmodule" : "/Users/dennistrue/musicbox/native/ios/build/MusicboxNative.build/Debug-iphonesimulator/MusicboxNative.build/Objects-normal/arm64/DrumSequencerEditorView~partial.swiftmodule"
+  }
+}

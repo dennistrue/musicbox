@@ -1,0 +1,50 @@
+name: MusicboxNative
+options:
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: 6.0
+    PRODUCT_BUNDLE_IDENTIFIER: com.dennistrue.musicboxnative
+    PRODUCT_NAME: MusicboxNative
+    INFOPLIST_FILE: Sources/Support/Info.plist
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: "ARJQ87Q223"
+targets:
+  MusicboxNative:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Sources
+        excludes:
+          - Export/**
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: 1
+        SUPPORTS_MACCATALYST: NO
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
+  MusicboxNativeReviewExport:
+    type: tool
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Sources/Features/Arrangement/ArrangementSkeletonModels.swift
+      - path: Sources/Features/Arrangement/ArrangementReviewFixtures.swift
+      - path: Sources/Features/Arrangement/ArrangementShellScreen.swift
+      - path: Sources/Export/MusicboxNativeReviewExport.swift
+    settings:
+      base:
+        PRODUCT_NAME: MusicboxNativeReviewExport
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: ""
+        PRODUCT_BUNDLE_IDENTIFIER: ""
+        CODE_SIGNING_ALLOWED: NO
+schemes:
+  MusicboxNative:
+    build:
+      targets:
+        MusicboxNative: all
+  MusicboxNativeReviewExport:
+    build:
+      targets:
+        MusicboxNativeReviewExport: all

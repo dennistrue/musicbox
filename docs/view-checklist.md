@@ -2,6 +2,7 @@
 
 Use this as the manual visual pass after layout-heavy changes. Target device is `iPhone 14` in landscape unless noted otherwise.
 The simulated sweep now captures per-view geometry alongside the screenshots in [report.json](/Users/dennistrue/musicbox/.tmp/regression-run/views/report.json), so use the report to confirm layout ratios and scroll state before relying on eyeballing alone.
+For native shell runtime checks, use [run-native-simulator.sh](/Users/dennistrue/musicbox/scripts/run-native-simulator.sh) before the tethered phone. Its raw `simctl` screenshot stays portrait-native; inspect the rotated PNG for the practical landscape review image.
 
 ## Base shell
 - Portrait rotate gate
@@ -9,42 +10,107 @@ The simulated sweep now captures per-view geometry alongside the screenshots in 
   - no app chrome behind it
   - no page overflow
 - Arrangement home
-  - main stage dominates
-  - right rail stays compact
+  - simulator probe mode reports the expected `844 x 390` runtime viewport on `iPhone 14` landscape instead of a letterboxed compatibility size
+  - on the corrected `844 x 390` simulator runtime, the live shell matches the accepted export baseline closely instead of widening the left lane band or shifting the control rail inward
+  - the review framing makes it obvious that the atmosphere field is the actual screen background, not an outer matte around a smaller viewport
+  - arranger fills the main view
+  - overlay controls feel attached to the upper-right edge
+  - the play button clearly reads as the primary action over the smaller secondary rail buttons
+  - content remains readable beneath the control overlay
+  - shell background, arranger slab, pinned chrome, and right rail read as distinct layers rather than one washed-out blur
+  - on narrower real phones, the shell scales down instead of feeling oversized or boxed in
+  - on a real tethered phone, the shell uses most of the landscape width instead of reading as an oversized inset card
+  - on a real tethered phone, the shell does not leave black safe-area gutters or a visible vertical status-bar strip around the arrangement baseline
+  - on a real tethered phone, the arranger anchors from the left edge of the landscape viewport instead of being shoved right by root-scene alignment
+  - on `iPhone 14` landscape runtime, interactive shell content stays clear of the sensor housing and rounded-corner unsafe areas instead of letting the notch cut into controls or grid
+  - in both landscape orientations, the unsafe-side sensor housing does not clip the left assigned-lane content or the right control cluster
+  - the left assigned-lane side sits close enough to the edge that it no longer leaves a broad gutter
+  - when the sensor housing sits on the opposite side, the lane band still stays tight to the outer edge instead of picking up a new dead gutter
+  - in the trailing-unsafe orientation, the lane band sits very close to the outer edge rather than leaving more than a token buffer
+  - the four visible rows and lane cards occupy most of the vertical shell height instead of leaving a broad unused lower band
+  - loop sections still read slightly wider than tall, rather than turning into vertically squeezed capsules after the bottom-fill pass
+  - loop sections now read clearly wider again, not just marginally less compressed
+  - the control cluster sits near the edge with only a tiny mirrored gap, rather than being pulled noticeably inward
+  - the control cluster reads one size step larger overall, not just denser
+  - the runtime shell no longer reads like an inset bounding box inside the iPhone display
+  - the left lane-band treatment runs naturally to the phone edge instead of looking abruptly chopped
+  - the right-side rail/pane treatment also feels anchored to the phone edge without a hard clipped stage boundary
+  - safe-zone handling uses runoff or fades where needed so the shell still feels full-screen
+  - top bar-number band and left lane band stay pinned while content scrolls underneath them
+  - pinned chrome softens the scroll handoff with fades instead of hard clipping
+  - pinned chrome reads as intentional structure, not accidental haze
+  - expanded control menus are visibly more contrasted than the arranger background
+  - the control cluster sits with even enough outer breathing room and reads vertically centered rather than top-heavy
+  - the control cluster keeps even padding after inset tuning without looking overpadded
+  - utility buttons do not rely on heavy circle strokes to stay legible
   - rail icons look centered and not oversized
+  - no bright fixed separator line cuts across the shell at the top-band boundary
   - no large dead zones
   - build badge visible but unobtrusive
 - Arrangement horizontal scroll
   - bars `1-8` visible initially
-  - bars `9-16` reachable by horizontal swipe
-  - no clipping/cutoff at the stage edges
+  - continuation past bar `8` is visually hinted before scrolling
+  - at the far-right edge, a full-height `+` extension bar appears after the last bar with normal bar spacing
+  - once the arrangement is fully extended to `32`, the `+` affordance is gone and bars `25-32` occupy the far-right state directly
+  - bars `9-16` reachable by horizontal swipe with a fluid surface, not discrete pages
+  - no harsh clipping/cutoff at the stage edges
+  - dragging the arranger moves the scroll field while the top band stays pinned
 - Arrangement vertical scroll
   - about 4 lanes visible at once
-  - lower dummy lanes reachable by vertical swipe
-  - lane meta stays readable
+  - continuation below the visible lane stack is hinted before scrolling
+  - lower lanes `5-8` reachable by vertical swipe
+  - vertical drag that starts on the pinned left band moves the arrangement too, instead of feeling dead
+  - lane icons stay readable
+  - empty lane icons clearly read as assignable controls with a single plus affordance
+  - after choosing an instrument, the lane card immediately switches to the assigned icon/tint state and the row no longer reads as an empty slot
+  - tapping an assigned lane opens a compact control pane attached to the lane side instead of a detached full-screen modal
+  - assigned lane cards do not show an extra selected state unless that state has a clear purpose
+  - lane cards and section cells feel like deliberate materials, not flat white placeholders
+  - the vertical spacing between lane cards and row slabs feels deliberate rather than floaty
+  - row slabs and section cells use matching corner radii where the first section meets the row background
+  - bottom edge softens the cutoff of partially visible lower lanes
+  - dragging the arranger moves lower lanes beneath the pinned left band instead of moving the band itself
 
 ## Global rail panes
 - `MSTR` open
   - pane animates in instead of popping
   - pane surface reads as opaque/tinted, not see-through
+  - pane surface has enough depth/highlight structure that it does not read as a flat dark rectangle
   - pane width stays proportional
+  - pane height matches the visible rail height instead of growing taller or shorter than the control cluster
+  - if pane content exceeds that height, the pane scrolls internally instead of overflowing the shell
   - no header/control collisions
-  - meter, volume, balance, and spectrum all visible without awkward dead space
+  - meter, volume, balance, labeled EQ, and spectrum all visible without awkward dead space
+  - slider tracks and labels feel intentional enough for a more pro read
   - peak-hold lines linger long enough to read
 - `Tempo` open
   - BPM hero, meter toggles, and slider all fit cleanly
   - no oversized title block
   - BPM and meter copy stay centered inside the compact rail button
+  - pane height still matches the control cluster
   - pulse stays idle when transport is stopped
   - tap tempo and metronome controls fit clearly
+  - labels and chips do not wrap awkwardly
   - metronome volume slider fits without pushing meter controls offscreen
 - `CPU` open
   - stats grid readable in plain language
   - crash log fits without overlapping controls
+  - pane height still matches the control cluster
 - `Save / Load` open
   - name field, save action, and saved entries fit without crowding
   - saved-entry summary copy and actions stay visually separated
+  - pane height still matches the control cluster
   - tapping the stage dismisses the pane
+  - compact labels and buttons do not wrap awkwardly
+
+## Lane control pane
+- assigned lane open
+  - pane feels attached to the left lane side instead of floating arbitrarily
+  - header clearly matches the active instrument lane
+  - level, balance, and third shaping control fit without collisions
+  - FX chips read as compact controls rather than tags
+  - EQ bars fit inside the pane without being clipped
+  - tapping outside the pane dismisses it
 
 ## Arrangement overlays
 - Drums mixer open
@@ -60,19 +126,70 @@ The simulated sweep now captures per-view geometry alongside the screenshots in 
 ## Drum editor
 - Drum editor home
   - no empty band above the sequencer
-  - floating `Arrangement` and `Kits` buttons do not push the grid down
+  - top-left `Arrangement` and `Settings` controls do not push the grid down
   - all 3 lanes visible
+  - loop title stays visually centered even with the top-left controls present
+  - loop title and step-header labels stay readable at the same time
+  - the persistent right rail still feels compatible with the editor instead of crowding it
+  - all 16 steps fit before the control rail and none are visually cut off
+  - tapping a step toggles it on or off immediately in-session
+  - dragging across steps paints a consistent on/off state instead of requiring repeated taps
+  - a simple playhead/read-position is visible across the header and rows without dominating the grid
+  - the playhead is centered on both the active step cells and the matching header numbers
+  - the row playhead fully wraps the current step instead of floating misaligned behind the cell
+  - the row playhead stays legible across all visible rows, not just the top row
+  - the right-side row gap to the rail matches the left-side row gap to the lane headers
+  - tapping an empty slot opens a compact piece picker instead of acting like a dead placeholder
+  - the empty slot keeps the plus affordance and simple `KIT` wording instead of reading like a separate choose-piece card
+  - choosing a piece from an empty slot keeps the new lane in that exact tapped slot instead of jumping upward
+  - the piece picker uses most of the available pane height while still fitting fully in the viewport
+  - vertical scrolling reveals additional rows cleanly once the list grows past the viewport
+  - vertical scrolling can be started from the loop area itself instead of only from gaps around it
+  - ordinary vertical swipes on the row list still scroll the editor naturally instead of being hijacked by step-paint or reorder gestures
+  - bottom-most slot fully clears into view after a full downward scroll instead of remaining partially clipped
+  - 8 total kit slots are visible in the model from the start, with 5 empty placeholders after the first 3 occupied rows
+  - `Settings` sits next to `Arrangement` in the top-left chrome and still carries `Kits` plus `Clear`
+  - when the sensor housing is on the left, drum-lane headers and icons remain fully visible instead of being capped by the unsafe edge
+- Drum editor with lane controls open
+  - tapping a drum-row header opens a lane-specific controls pane without needing a separate params glyph
+  - the selected row still reads as the source of the pane
+  - the pane fits level, tone, FX, and EQ controls without crowding the persistent rail
+  - the pane also exposes replace and remove actions for the active piece
+  - enough of the sequencer remains visible behind the pane to preserve editing context
+  - tapping outside the pane dismisses it instead of continuing to edit the underlying row stack
 - Drum editor with lane FX open
   - pane width feels balanced against visible sequencer brim
   - header does not overlap actions
   - first controls visible without immediate scroll
 - Drum editor with kits open
+  - title remains centered while the pane is open
+  - the pane opens from `Settings -> Kits` and feels attached to the top-left editor chrome
   - kit choices fit the viewport
   - close action stays reachable
+  - tapping outside the pane dismisses it without toggling row or step state behind it
+- Drum editor lane management
+  - tapping a filled lane card opens its lane controls reliably
+  - dragging vertically on a filled lane card still scrolls the list until reorder has been intentionally armed
+  - long-pressing a filled lane card starts reorder without fighting ordinary scroll
+  - a visible ring appears around the lane icon once reorder has been armed by the hold threshold
+  - releasing after the hold threshold without actually dragging clears the armed state again
+  - dragging over an occupied row shows a visible insertion guide before drop
+  - dropping a filled lane onto an empty slot lands in that exact target slot
+  - dragging near the top or bottom edge auto-scrolls the list so lower empty slots can be reached
 
 ## Interaction sanity
 - Arrangement horizontal scroll still works with rail closed and open
 - Arrangement vertical scroll still works with rail closed
+- Tapping a drums section opens the drum editor, and `Arrangement` returns cleanly to the shell
+- ordinary vertical swipes on the lane list still scroll naturally and are not mistaken for immediate reorder drags
+- dragging a lane card onto another occupied row reorders the occupied kit stack without losing step data
+- dragging over occupied rows shows a clear insertion guide before release
+- dragging a lane card onto an empty slot moves it into that exact target slot instead of collapsing upward
+- dragging near the lower edge auto-scrolls the drum list so lower empty slots can be reached during reorder
+- removing a lane from the controls pane clears that slot and preserves the remaining occupied order
+- Vertical scrolling in the drum editor does not move the top tool row out of place
+- On a tethered phone, drag feels materially responsive and does not hitch badly while bars or lanes move
+- On a tethered phone, pinned bar numbers and pinned lane cards still track correctly after the arrangement switches to the native scroll container
 - Linked copies show distinct master/copy states before editing
 - Editing a linked copy detaches it into a unique loop
 - Changing the drum kit updates all drum loops, not just the current loop

@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Musicbox Native Review Map</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #edf3fa;
+      --card: rgba(255, 255, 255, 0.86);
+      --ink: #182231;
+      --muted: #5d6778;
+      --line: rgba(56, 79, 110, 0.14);
+      --shadow: 0 20px 46px rgba(36, 58, 93, 0.1);
+      --chip-bg: rgba(39, 50, 72, 0.9);
+      --chip-border: rgba(255, 255, 255, 0.22);
+      --panel-bg: rgba(243, 247, 252, 0.84);
+      --cyan: #44d3ff;
+      --amber: #ffb55a;
+      --green: #4dd98e;
+      --orange: #ff9d57;
+      --pink: #ff7ab6;
+      --gold: #ffd34f;
+      --white: rgba(255, 255, 255, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px;
+      background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.95), transparent 36%),
+        linear-gradient(180deg, #eef3fb 0%, #e7eef7 100%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    }
+
+    main {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      gap: 24px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      display: grid;
+      gap: 14px;
+      padding: 24px;
+    }
+
+    .hero h1 {
+      font-size: 34px;
+      line-height: 1.02;
+    }
+
+    .hero p {
+      max-width: 860px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      background: rgba(50, 95, 203, 0.1);
+      color: #315fc9;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .guidance {
+      display: grid;
+      gap: 10px;
+      padding: 18px 20px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .guidance strong {
+      color: var(--ink);
+    }
+
+    .guidance code {
+      padding: 2px 6px;
+      border-radius: 8px;
+      background: rgba(24, 34, 47, 0.05);
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .views {
+      display: grid;
+      gap: 22px;
+    }
+
+    .state-groups {
+      display: grid;
+      gap: 22px;
+    }
+
+    .state-group {
+      display: grid;
+      gap: 18px;
+      padding: 20px;
+    }
+
+    .state-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .state-card {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 22px;
+      background: rgba(244, 247, 252, 0.84);
+      border: 1px solid var(--line);
+    }
+
+    .state-card h3 {
+      font-size: 16px;
+    }
+
+    .state-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .device-shell {
+      position: relative;
+      padding: 12px;
+      border-radius: 38px;
+      background:
+        linear-gradient(180deg, rgba(71, 77, 90, 0.98), rgba(34, 37, 46, 0.98));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 18px 36px rgba(16, 22, 34, 0.24);
+    }
+
+    .device-shell::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      transform: translateX(-50%);
+      width: 18%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(13, 16, 22, 0.72);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .device-shell::after {
+      content: "";
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 7px;
+      height: 68px;
+      border-radius: 999px;
+      background: rgba(19, 21, 28, 0.86);
+    }
+
+    .device-screen {
+      overflow: hidden;
+      border-radius: 28px;
+      background: #d8dfeb;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+        inset 0 0 0 2px rgba(8, 11, 17, 0.34);
+      aspect-ratio: 844 / 390;
+    }
+
+    .device-screen img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .view-card {
+      display: grid;
+      gap: 18px;
+      padding: 20px;
+    }
+
+    .view-head {
+      display: grid;
+      gap: 6px;
+    }
+
+    .view-head h2 {
+      font-size: 24px;
+    }
+
+    .view-head p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .feedback-note {
+      display: grid;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(76, 96, 128, 0.12);
+      background: rgba(243, 247, 252, 0.88);
+    }
+
+    .feedback-note strong {
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .feedback-note ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .feedback-note li + li {
+      margin-top: 4px;
+    }
+
+    .view-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.9fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .stage {
+      display: grid;
+      gap: 12px;
+    }
+
+    .frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      background: #dfe7f3;
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      min-height: 240px;
+      isolation: isolate;
+    }
+
+    .frame img {
+      position: absolute;
+      max-width: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+
+    .frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px rgba(18, 29, 46, 0.05);
+      pointer-events: none;
+    }
+
+    .chip-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .chip {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      color: white;
+      font-size: 12px;
+      font-weight: 760;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      box-shadow: 0 8px 18px rgba(14, 23, 39, 0.2);
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+    }
+
+    .chip::before {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tone) 24%, transparent);
+      opacity: 0;
+      z-index: -1;
+      transition: opacity 140ms ease;
+    }
+
+    .chip.is-active,
+    .chip:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(14, 23, 39, 0.26);
+      background: color-mix(in srgb, var(--chip-bg) 76%, var(--tone) 24%);
+    }
+
+    .chip.is-active::before,
+    .chip:hover::before {
+      opacity: 1;
+    }
+
+    .region {
+      position: absolute;
+      border-radius: 18px;
+      border: 2px solid color-mix(in srgb, var(--tone) 68%, white 32%);
+      background: color-mix(in srgb, var(--tone) 16%, transparent);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease;
+    }
+
+    .region.is-active {
+      opacity: 1;
+    }
+
+    .legend {
+      display: grid;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 22px;
+      background: var(--panel-bg);
+      border: 1px solid var(--line);
+    }
+
+    .legend-head {
+      display: grid;
+      gap: 5px;
+    }
+
+    .legend-head h3 {
+      font-size: 16px;
+    }
+
+    .legend-head p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .legend-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .legend-item {
+      display: grid;
+      gap: 4px;
+      padding: 12px 12px 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(70, 92, 125, 0.09);
+      background: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+      border-left: 4px solid var(--tone);
+    }
+
+    .legend-item:hover,
+    .legend-item.is-active {
+      transform: translateY(-1px);
+      border-color: color-mix(in srgb, var(--tone) 38%, rgba(70, 92, 125, 0.09));
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .legend-item code {
+      display: inline-block;
+      width: fit-content;
+      padding: 3px 7px;
+      border-radius: 8px;
+      background: rgba(24, 34, 47, 0.05);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .legend-item strong {
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    .legend-item span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .footnotes {
+      padding: 18px 20px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .footnotes ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .footnotes li + li {
+      margin-top: 6px;
+    }
+
+    @media (max-width: 1024px) {
+      .view-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 18px;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+
+      .view-card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card hero">
+      <h1>Musicbox Native Review Map</h1>
+      <p>
+        This page uses compact stable ids inside the simulator/export review images, with the full names and intent carried by the legend. The notes under each section title record the current feedback round only, so each pass can be judged against the latest asks without stale notes hanging around.
+      </p>
+      <div class="pills">
+        <a class="pill" href="../latest/01-default.png">Open Default Base PNG</a>
+        <a class="pill" href="../latest/04-expanded-master.png">Open Pane Base PNG</a>
+      </div>
+    </section>
+
+    <section class="card guidance">
+      <strong>Suggested feedback format</strong>
+      <div><code>TB</code>: good structure, still too hazy</div>
+      <div><code>LC</code>: wants tighter spacing</div>
+      <div><code>R1</code>: right direction, still slightly too loud</div>
+      <div><code>P3</code>: metrics copy is good, but the weight is too bold</div>
+    </section>
+
+    <section id="state-groups" class="state-groups"></section>
+
+    <section id="views" class="views"></section>
+
+    <section class="card footnotes">
+      <ul>
+        <li>The simulator/runtime export remains the primary review surface.</li>
+        <li>The arrangement shell direction is accepted; this tool is for precise feedback, not for restarting the design.</li>
+        <li>Short ids are meant to be stable, so future reviews can refer to the same parts without renumbering the whole screen.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="review-data.js"></script>
+  <script>
+    const TONES = {
+      cyan: "var(--cyan)",
+      amber: "var(--amber)",
+      green: "var(--green)",
+      orange: "var(--orange)",
+      pink: "var(--pink)",
+      gold: "var(--gold)",
+      white: "var(--white)"
+    };
+
+    const viewsRoot = document.getElementById("views");
+    const stateGroupsRoot = document.getElementById("state-groups");
+    const data = window.MUSICBOX_REVIEW_DATA;
+
+    function percent(value, total) {
+      return `${(value / total) * 100}%`;
+    }
+
+    function createEl(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) {
+        el.className = className;
+      }
+      if (text) {
+        el.textContent = text;
+      }
+      return el;
+    }
+
+    function setActive(viewEl, chipId) {
+      viewEl.querySelectorAll("[data-chip-id]").forEach((node) => {
+        node.classList.toggle("is-active", node.dataset.chipId === chipId);
+      });
+      viewEl.querySelectorAll("[data-region-id]").forEach((node) => {
+        node.classList.toggle("is-active", node.dataset.regionId === chipId);
+      });
+    }
+
+    function clearActive(viewEl) {
+      viewEl.querySelectorAll(".is-active").forEach((node) => node.classList.remove("is-active"));
+    }
+
+    function renderFrame(view) {
+      const frame = createEl("div", "frame");
+      const img = document.createElement("img");
+      img.alt = `${view.title} review map`;
+      img.src = view.image;
+
+      const focus = view.focus ?? { x: 0, y: 0, width: view.naturalWidth, height: view.naturalHeight };
+      const visibleRatio = focus.height / focus.width;
+      frame.style.aspectRatio = `${focus.width} / ${focus.height}`;
+
+      const imgWidthPct = (view.naturalWidth / focus.width) * 100;
+      const imgHeightPct = (view.naturalHeight / focus.height) * 100;
+      img.style.width = `${imgWidthPct}%`;
+      img.style.height = `${imgHeightPct}%`;
+      img.style.left = `-${(focus.x / focus.width) * 100}%`;
+      img.style.top = `-${(focus.y / focus.height) * 100}%`;
+
+      frame.appendChild(img);
+
+      const chipLayer = createEl("div", "chip-layer");
+      frame.appendChild(chipLayer);
+
+      view.chips.forEach((chip) => {
+        const tone = TONES[chip.tone];
+        const chipEl = createEl("button", "chip", chip.id);
+        chipEl.type = "button";
+        chipEl.dataset.chipId = chip.id;
+        chipEl.style.setProperty("--tone", tone);
+        chipEl.style.left = `${chip.x}%`;
+        chipEl.style.top = `${chip.y}%`;
+        chipEl.addEventListener("mouseenter", () => setActive(frame.closest(".view-card"), chip.id));
+        chipEl.addEventListener("mouseleave", () => clearActive(frame.closest(".view-card")));
+        chipEl.addEventListener("focus", () => setActive(frame.closest(".view-card"), chip.id));
+        chipEl.addEventListener("blur", () => clearActive(frame.closest(".view-card")));
+        chipEl.addEventListener("click", () => setActive(frame.closest(".view-card"), chip.id));
+        chipLayer.appendChild(chipEl);
+
+        const region = createEl("div", "region");
+        region.dataset.regionId = chip.id;
+        region.style.setProperty("--tone", tone);
+
+        const regionWidth = chip.w || 11;
+        const regionHeight = chip.h || 10;
+        const left = Math.max(0, chip.x - (regionWidth / 2));
+        const top = Math.max(0, chip.y - (regionHeight / 2));
+
+        region.style.left = `${left}%`;
+        region.style.top = `${top}%`;
+        region.style.width = `${regionWidth}%`;
+        region.style.height = `${regionHeight}%`;
+        chipLayer.appendChild(region);
+      });
+
+      return frame;
+    }
+
+    function renderLegend(view, viewEl) {
+      const legend = createEl("div", "legend");
+      const head = createEl("div", "legend-head");
+      head.appendChild(createEl("h3", "", "Legend"));
+      head.appendChild(createEl("p", "", "Hover a chip or legend row to isolate a target region."));
+      legend.appendChild(head);
+
+      const list = createEl("div", "legend-list");
+      view.chips.forEach((chip) => {
+        const tone = TONES[chip.tone];
+        const item = createEl("button", "legend-item");
+        item.type = "button";
+        item.dataset.chipId = chip.id;
+        item.style.setProperty("--tone", tone);
+        item.appendChild(createEl("code", "", chip.id));
+        item.appendChild(createEl("strong", "", chip.name));
+        item.appendChild(createEl("span", "", chip.note));
+        item.addEventListener("mouseenter", () => setActive(viewEl, chip.id));
+        item.addEventListener("mouseleave", () => clearActive(viewEl));
+        item.addEventListener("focus", () => setActive(viewEl, chip.id));
+        item.addEventListener("blur", () => clearActive(viewEl));
+        item.addEventListener("click", () => setActive(viewEl, chip.id));
+        list.appendChild(item);
+      });
+      legend.appendChild(list);
+      return legend;
+    }
+
+    function renderFeedback(items) {
+      if (!items || !items.length) {
+        return null;
+      }
+
+      const wrap = createEl("div", "feedback-note");
+      wrap.appendChild(createEl("strong", "", "Previous Feedback To Address"));
+      const list = document.createElement("ul");
+      items.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+      });
+      wrap.appendChild(list);
+      return wrap;
+    }
+
+    function renderView(view) {
+      const card = createEl("section", "card view-card");
+      const head = createEl("div", "view-head");
+      head.appendChild(createEl("h2", "", `${view.title} · ${view.subtitle}`));
+      head.appendChild(createEl("p", "", view.description));
+      const feedback = renderFeedback(view.feedback);
+      if (feedback) {
+        head.appendChild(feedback);
+      }
+      card.appendChild(head);
+
+      const layout = createEl("div", "view-layout");
+      const stage = createEl("div", "stage");
+      stage.appendChild(renderFrame(view));
+      layout.appendChild(stage);
+      layout.appendChild(renderLegend(view, card));
+      card.appendChild(layout);
+
+      return card;
+    }
+
+    function renderStateGroups() {
+      data.stateGroups.forEach((group) => {
+        const section = createEl("section", "card state-group");
+        const head = createEl("div", "view-head");
+        head.appendChild(createEl("h2", "", `${group.title} · ${group.subtitle}`));
+        const feedback = renderFeedback(group.feedback);
+        if (feedback) {
+          head.appendChild(feedback);
+        }
+        section.appendChild(head);
+
+        const grid = createEl("div", "state-grid");
+        group.cards.forEach((card) => {
+          const article = createEl("article", "state-card");
+          article.appendChild(createEl("h3", "", card.title));
+          article.appendChild(createEl("p", "", card.subtitle));
+
+          const shell = createEl("div", "device-shell");
+          const screen = createEl("div", "device-screen");
+          const image = document.createElement("img");
+          image.src = card.image;
+          image.alt = card.title;
+          screen.appendChild(image);
+          shell.appendChild(screen);
+          article.appendChild(shell);
+          grid.appendChild(article);
+        });
+
+        section.appendChild(grid);
+        stateGroupsRoot.appendChild(section);
+      });
+    }
+
+    renderStateGroups();
+    data.views.forEach((view) => {
+      viewsRoot.appendChild(renderView(view));
+    });
+  </script>
+</body>
+</html>
